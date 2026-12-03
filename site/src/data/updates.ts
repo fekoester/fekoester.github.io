@@ -10,7 +10,7 @@ export const updates: Update[] = [
   },
   {
     date: '2026-11',
-    text: 'Working notes online: an action principle for transformer training, and why data reweighting is zero-sum.',
+    text: 'Working notes online: an action principle for transformer training, and why reweighting the data cannot beat the natural distribution.',
     href: '/projects/llm-training-dynamics',
   },
   {
@@ -19,7 +19,7 @@ export const updates: Update[] = [
   },
   {
     date: '2026-11',
-    text: 'Released tuned rocBLAS kernels for RX 5700 (gfx1010): 50–70% faster fp32 training with ROCm PyTorch.',
+    text: 'Released tuned rocBLAS kernels for RX 5700 (gfx1010): 50–70% faster fp32 training with ROCm PyTorch and TunableOp.',
     href: '/projects/gfx1010-rocblas',
   },
   {

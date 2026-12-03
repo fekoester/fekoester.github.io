@@ -16,5 +16,5 @@ export const site = {
     email: '',
   },
   // Bump whenever the site content changes meaningfully.
-  updated: '2026-11-24',
+  updated: '2026-12-03',
 };

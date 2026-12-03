@@ -34,7 +34,7 @@ import { updates } from '../data/updates';
         <article class="pillar card">
           <p class="kicker">I · LLM training dynamics</p>
           <h2>Training as an action principle.</h2>
-          <p>Forward pass, backprop and gradient flow are the Euler–Lagrange equations of one action. Data enters as a source and the optimizer metric as the kinetic term. That explains why data reweighting is zero-sum and why only the metric changes the learning path.</p>
+          <p>Forward pass, backprop and gradient flow are the Euler–Lagrange equations of one action. Data enters as a source and the optimizer’s geometry as the kinetic term. Together with a measured exposure law, it shows why reweighting the data cannot beat the natural distribution and why only the optimizer’s geometry changes the learning path.</p>
           <div class="eq"><Math tex={String.raw`\mathcal{A} = \int dt\, e^{\gamma t}\Big(\tfrac{m}{2}\lVert\dot\theta\rVert^2 - \mathcal{S}[x,\lambda,\theta]\Big)`} /></div>
           <a class="text-link" href="/projects/llm-training-dynamics">The physics of LLM training →</a>
         </article>

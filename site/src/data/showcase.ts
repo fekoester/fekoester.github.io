@@ -67,13 +67,13 @@ export const showcase: Record<string, Showcase> = {
       { value: '2.135', label: 'bits/char for a GPT of the same width and depth' },
       { value: '0', label: 'gradients propagated through the reservoir' },
     ],
-    factsNote: 'Numbers from the LAERC repository. At 4.8M parameters on OpenWebText the GPT is clearly better (see figures).',
+    factsNote: 'Numbers from the LAERC repository: one seed, a newer model than the paper’s. In the published paper the transformer predicts best and the reservoirs win on cost; at 4.8M parameters on OpenWebText the GPT is clearly better too (see figures).',
     demo: 'reservoir-text',
     figures: [
       {
         src: m('reservoir-language-model', 'bpc-vs-params.webp'),
         alt: 'Test bits per character against trainable parameters for the classic reservoir, the attention-enhanced reservoir and a transformer.',
-        caption: 'Shakespeare_Res quick benchmark (2,000 steps, 256 windows of 32 characters): test bits per character against trainable parameters. The attention-enhanced reservoir is below the best-learning-rate transformer at every size of this run.',
+        caption: 'Shakespeare_Res quick benchmark (2,000 steps, 256 windows of 32 characters): test bits per character against trainable parameters. The attention-enhanced reservoir is below the best-learning-rate transformer at every size of this short run; in the paper’s full runs the transformer predicts best.',
         source: repo('Shakespeare_Res', 'Shakespeare_Res'),
       },
       {
@@ -256,8 +256,8 @@ export const showcase: Record<string, Showcase> = {
     coverAlt: 'A tiled matrix multiplication: one tile of the output and the row and column blocks it needs.',
     facts: [
       { value: '7.2–7.9', label: 'TFLOPS fp32 on transformer shapes (stock: 4.7–6.3; peak ≈ 7.95)' },
-      { value: '+70 %', label: 'training tokens/s for a 4.3M-parameter GPT, fp32' },
-      { value: '580 → 61 s', label: 'one epoch of a character-level transformer' },
+      { value: '+70 %', label: 'training tokens/s for a 4.3M-parameter GPT, fp32, with PyTorch TunableOp' },
+      { value: '580 → 61 s', label: 'one epoch of a character-level transformer, from bf16 autocast on stock rocBLAS to tuned fp32' },
     ],
     demo: 'rocblas',
   },
