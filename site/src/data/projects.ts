@@ -33,11 +33,11 @@ const base: Project[] = [
     category: 'Research',
     year: '2026',
     summary:
-      'Transformer computation and training written as one action principle, then tested: what actually speeds up language-model training at fixed compute, and what provably cannot.',
+      'Transformer computation and training written as one action principle, then tested: what actually speeds up language-model training at fixed compute, and what cannot under a measured exposure law.',
     description: [
-      'Forward pass, backpropagation and gradient descent all follow as Euler–Lagrange equations of one action. The state x and the adjoint λ live in depth s; the weights move in a second, slow time t. In this picture the data enters as a source term and the optimizer’s metric as the kinetic term. That separation turns out to be the useful one in practice.',
-      'Data reweighting is zero-sum. On TinyStories the loss on a pattern falls logarithmically with how often it has been seen (about 0.5 nats per e-fold of exposures), and forgetting is weak. With that law, Gibbs’ inequality says the natural data distribution is already the optimal sampling distribution. Measured: upsampling rare stories gains on rare patterns exactly what it loses on frequent ones.',
-      'There is one universal trajectory. Learning rate, Adam β₂, width and depth only change the speed along a single per-pattern loss trajectory (residuals ≤ 0.05 nats). Only the optimizer metric changes the path itself. Muon is worth about 1.36× the data of AdamW at 2.6M parameters, with extra gain on rare patterns.',
+      'Forward pass, backpropagation and gradient descent all follow as Euler–Lagrange equations of one action. The state x and the adjoint λ live in depth s; the weights move in a second, slow time t. In this picture the data enters as a source term and the optimizer’s geometry (its metric, or for Muon its norm) as the kinetic term. That separation turns out to be the useful one in practice.',
+      'Reweighting the data cannot beat the natural distribution. On TinyStories the loss on a pattern falls logarithmically with how often it has been seen (about 0.5 nats per e-fold of exposures), and forgetting is weak. With that law, Gibbs’ inequality says the natural data distribution is already the optimal sampling distribution: sampling from any other q costs β·KL(p‖q) ≥ 0 nats on natural data. Upsampling rare stories helps rare patterns, but the frequent ones lose more than the rare ones gain. The argument assumes the same rate β for every pattern and no transfer between patterns.',
+      'There is one universal trajectory. Learning rate, Adam β₂, width and depth only change the speed along a single per-pattern loss trajectory (residuals ≤ 0.05 nats). Only the optimizer’s geometry changes the path itself. At equal data, Muon is worth about 1.36× the data of AdamW at 2.6M parameters, with extra gain on rare patterns.',
       'Linear response of training: switching a token weighting off late in training is described by a two-timescale relaxation model. Fitted on nine switch points, it predicts the optimal switch time that the experiments then show.',
       'Current work: a new optimizer metric, aimed at rare tokens, that adds to Muon’s gain at 2.6M–27M parameters. It is being tested at 30M–124M parameters on FineWeb. Details follow once those runs are in.',
     ],
@@ -52,15 +52,15 @@ const base: Project[] = [
       },
       {
         tex: String.raw`\ell(c) \simeq \ell_0 - \beta \ln c \;\;\Rightarrow\;\; L(q) = \text{const} - \beta \sum_i p_i \ln q_i \;\ge\; L(p)`,
-        caption: 'Exposure law and why reweighting the data cannot help: Gibbs’ inequality puts the minimum at q = p.',
+        caption: 'Exposure law and why reweighting the data cannot help: Gibbs’ inequality puts the minimum at q = p, and any other q costs L(q) − L(p) = β·KL(p‖q). This assumes the same β for every pattern.',
       },
       {
         tex: String.raw`L(x) = L_\infty - A\,e^{-x/\tau_{\text{gain}}} + B\,e^{-x/\tau_{\text{bias}}},\qquad x^* \simeq \tau_{\text{bias}}\ln\frac{B\,\tau_{\text{gain}}}{A\,\tau_{\text{bias}}}`,
-        caption: 'Two-timescale response to switching a token weighting off with learning-rate budget x left. The predicted optimum x* matches the measured one.',
+        caption: 'Two-timescale response to switching a token weighting off with learning-rate budget x left. The form of x* shown holds for τ_gain ≫ τ_bias (exact: x* = τ_bias τ_gain/(τ_gain − τ_bias) · ln(B τ_gain / A τ_bias)). The predicted optimum x* matches the measured one.',
       },
     ],
     caveats: [
-      'The action framework (forward pass, adjoint, gradient flow, SDE picture) assembles standard results. Writing it as one object with generation as the omitted boundary term is ours, but we do not claim it is new.',
+      'The action framework (forward pass, adjoint, gradient flow, SDE picture) assembles standard results. Writing it as one object, with generation as the omitted boundary term, is our framing; we do not claim it is new.',
       'Measurements so far use small models (344k to 27M parameters) on Tiny Shakespeare and TinyStories with few seeds. The larger-scale runs are still in progress.',
     ],
     tags: ['LLM training', 'Optimizers', 'Statistical physics', 'Muon', 'PyTorch'],
@@ -77,7 +77,7 @@ const base: Project[] = [
       'Can a fixed, untrained dynamical system do autoregressive language modelling? A reservoir with a trainable readout, and an attention-enhanced variant, compared against transformer baselines.',
     description: [
       'A reservoir computer is a fixed high-dimensional dynamical system driven by the input; only a readout is trained. That makes training cheap and inference a single recurrent step per token, and it is the natural thing to build in physical (photonic, electronic) hardware.',
-      'The paper compares a classic reservoir with a static linear readout against an attention-enhanced reservoir, where the readout weights become a function of the current state. No gradients are propagated through the reservoir; learning happens only in the surrounding trainable components. Both are benchmarked against transformer baselines on character-level language modelling, looking at quality versus trainable parameters and inference cost.',
+      'The paper compares a classic reservoir with a static linear readout against an attention-enhanced reservoir, where the readout weights become a function of the current state. No gradients are propagated through the reservoir; learning happens only in the surrounding trainable components. Both are benchmarked against transformer baselines on character-level language modelling, looking at quality versus trainable parameters and inference cost. The transformer predicts best; the reservoirs are much cheaper to train and run.',
       'Shakespeare_Res is the reproducible code base (exact reservoir scaling, multi-timescale reservoirs, ridge readouts, bits-per-character benchmarks). LAERC scales the idea to a layered model on OpenWebText with GPT-2 tokenisation.',
     ],
     equations: [
@@ -258,10 +258,10 @@ const base: Project[] = [
     category: 'Software',
     year: '2026',
     summary:
-      'RDNA1 cards (gfx1010) fall back to slow generic GEMM kernels in current ROCm PyTorch builds. This rebuilds tuned kernels so fp32 training gets roughly 50–70% faster.',
+      'RDNA1 cards (gfx1010) fall back to slow generic GEMM kernels in current ROCm PyTorch builds. This rebuilds tuned kernels so fp32 training, together with PyTorch TunableOp, gets roughly 50–70% faster.',
     description: [
       'AMD’s TheRock PyTorch builds run on the RX 5700 / 5700 XT, but rocBLAS has no tuned GEMM solutions for gfx1010, so matrix multiplies use fallback kernels. This project rebuilds rocBLAS with the navi21 tuned kernels retargeted to gfx1010.',
-      'Measured on an RX 5700: about 7.2–7.9 TFLOPS fp32 and 15+ TFLOPS fp16 for large GEMMs. Released as a drop-in build with instructions.',
+      'Measured on an RX 5700: about 7.2–7.9 TFLOPS fp32 and 15+ TFLOPS pure fp16 (fp16 accumulation) for large GEMMs. fp16 with fp32 accumulation reaches only 5.3–6.6 TFLOPS on this chip, so fp32 is the fastest accurate precision. Released as a drop-in build with instructions.',
     ],
     tags: ['ROCm', 'rocBLAS', 'PyTorch', 'GPU'],
     status: 'Live',

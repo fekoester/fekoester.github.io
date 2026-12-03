@@ -16,7 +16,7 @@ const gmax = 16;
 ---
 <DemoFrame title="Stock vs tuned rocBLAS on an RX 5700" note="Measured numbers, interactive chart">
   <div slot="intro">
-    <p>Throughput of matrix multiplies, and what that does to training a small GPT on TinyStories. The stock library falls back to generic kernels on gfx1010; the tuned one uses RDNA2’s own kernels rebuilt for this card. Results match stock to ~1e-6 (fp32).</p>
+    <p>Throughput of matrix multiplies, and what that does to training a small GPT on TinyStories. The stock library falls back to generic kernels on gfx1010; the tuned one uses RDNA2’s own kernels rebuilt for this card. GEMM results match stock to ~1e-6 (fp32), and training loss curves match.</p>
   </div>
   <div class="rb" data-demo="rocblas">
     <div class="seg" role="tablist">
