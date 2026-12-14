@@ -85,7 +85,7 @@ Three conclusions hold up.
 
 ## From a toy game to Super Mario World
 
-The first real-game reservoir agent has its own repository and paper ([mario-reservoir](/projects/mario-reservoir)). In EchoMario, imitation students on the real game reached 0.13–0.19 mean progress on held-out levels. That held for ridge, CNN, transformer and PPO-fine-tuned students alike. With the emulator as a lookahead they reach 0.59. The project's current direction is to get that lookahead without the emulator: model-predictive control inside a learned model, in the spirit of World Models (Ha & Schmidhuber, 2018) and the Dreamer line (Hafner et al., 2020).
+The first real-game reservoir agent has its own repository and paper ([mario-reservoir](/projects/mario-reservoir/)). In EchoMario, imitation students on the real game reached 0.13–0.19 mean progress on held-out levels. That held for ridge, CNN, transformer and PPO-fine-tuned students alike. With the emulator as a lookahead they reach 0.59. The project's current direction is to get that lookahead without the emulator: model-predictive control inside a learned model, in the spirit of World Models (Ha & Schmidhuber, 2018) and the Dreamer line (Hafner et al., 2020).
 
 - **The world model.** An object-centric transformer (6 layers, $d = 256$, 5.3M weights). It reads sprites, shots, blocks and a $22 \times 28$ tile window from RAM and predicts one decision ahead: one button held for 4 steps. Its outputs are Mario's move and state, every object's next state, and the probabilities of death and of reaching the goal.
 - **Training data.** The model is trained on 13.1M transitions recorded along an A* teacher's runs. Training combines one-step prediction with a short rollout on the model's own predictions.

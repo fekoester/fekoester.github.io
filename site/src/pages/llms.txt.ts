@@ -17,7 +17,7 @@ export const GET: APIRoute = () => {
     '',
     ...projects.map((p) => {
       const repos = (p.links ?? []).filter((l) => l.href.startsWith('https://github.com/')).map((l) => l.href);
-      return `- [${p.title}](${abs(`/projects/${p.slug}`)}): ${p.summary}${repos.length ? ` Code: ${repos.join(', ')}` : ''}`;
+      return `- [${p.title}](${abs(`/projects/${p.slug}/`)}): ${p.summary}${repos.length ? ` Code: ${repos.join(', ')}` : ''}`;
     }),
     '',
     '## Publications',
@@ -29,10 +29,10 @@ export const GET: APIRoute = () => {
     '',
     '## Pages',
     '',
-    `- [Research](${abs('/research')})`,
-    `- [All projects](${abs('/projects')})`,
-    `- [About](${abs('/about')})`,
-    `- [CV](${abs('/cv')})`,
+    `- [Research](${abs('/research/')})`,
+    `- [All projects](${abs('/projects/')})`,
+    `- [About](${abs('/about/')})`,
+    `- [CV](${abs('/cv/')})`,
     `- [GitHub](${site.links.github})`,
     '',
   ];

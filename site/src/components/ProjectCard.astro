@@ -6,7 +6,7 @@ const { project, size = 'default', eager = false } = Astro.props;
 const large = size === 'large';
 ---
 <article class:list={['pcard', large && 'large']} data-category={project.category}>
-  <a href={`/projects/${project.slug}`} class="pcard-link">
+  <a href={`/projects/${project.slug}/`} class="pcard-link">
     <div class="pcard-media" data-hover-video={project.coverVideo}>
       <img
         src={large ? project.cover : project.coverSmall}

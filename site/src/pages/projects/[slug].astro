@@ -32,7 +32,7 @@ const updated = post?.data.updated;
 const words = post?.body ? post.body.split(/\s+/).length : 0;
 // (the KaTeX component import shadows the global Math object here)
 const readMinutes = globalThis.Math.max(1, globalThis.Math.round(words / 220));
-const pageUrl = new URL(`/projects/${project.slug}`, site.url).href;
+const pageUrl = new URL(`/projects/${project.slug}/`, site.url).href;
 const repoLinks = (project.links ?? []).filter((l) => l.href.startsWith('https://github.com/')).map((l) => l.href);
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -58,7 +58,7 @@ const toc = [
 <BaseLayout title={`${project.title} — Felix Köster`} description={post?.data.description ?? project.summary} image={project.cover} type="article" jsonLd={jsonLd}>
   <section class="project-hero">
     <div class="container">
-      <a class="back" href="/projects">← All projects</a>
+      <a class="back" href="/projects/">← All projects</a>
       <div class="hero-grid">
         <div class="hero-text">
           <div class="meta mono"><span>{categoryLabel[project.category]}</span><span>{project.year}</span><span class="status" data-status={project.status}>{project.status}</span></div>
@@ -151,7 +151,7 @@ const toc = [
 
   <section class="section more">
     <div class="container">
-      <div class="section-head"><div><p class="kicker">Keep exploring</p><h2>More projects</h2></div><a class="button" href="/projects">All projects →</a></div>
+      <div class="section-head"><div><p class="kicker">Keep exploring</p><h2>More projects</h2></div><a class="button" href="/projects/">All projects →</a></div>
       <div class="grid two">
         <div class="nav-cell"><span class="nav-label mono">← Previous</span><ProjectCard project={prev} /></div>
         <div class="nav-cell"><span class="nav-label mono">Next →</span><ProjectCard project={next} /></div>

@@ -15,7 +15,7 @@ Control is a harder test:
 
 Earlier work combined reservoirs with reinforcement learning (Szita et al., 2006; Chang & Futagami, 2020). A reward signal, however, is a weak teacher for a linear readout. It does not say which of 24,000 weights to change.
 
-This project, which grew out of [EchoMario](/projects/echomario) and is written up as a paper in the repository, keeps the classical recipe instead: a closed-form ridge readout, with targets from a teacher. The teacher is a planner that uses the emulator's save states to look ahead. That resource exists during training but not at play time, as with planning teachers for Atari (Guo et al., 2014) and state-restoring exploration (Ecoffet et al., 2021). The test bed is the real Super Mario World (SNES) in stable-retro. Platform games are a long-standing AI benchmark (Karakovskiy & Togelius, 2012).
+This project, which grew out of [EchoMario](/projects/echomario/) and is written up as a paper in the repository, keeps the classical recipe instead: a closed-form ridge readout, with targets from a teacher. The teacher is a planner that uses the emulator's save states to look ahead. That resource exists during training but not at play time, as with planning teachers for Atari (Guo et al., 2014) and state-restoring exploration (Ecoffet et al., 2021). The test bed is the real Super Mario World (SNES) in stable-retro. Platform games are a long-standing AI benchmark (Karakovskiy & Togelius, 2012).
 
 <figure class="dark"><img src="/media/mario-reservoir/post-brain-view.webp" alt="Dashboard frame: the game screen with Mario after a shell hit a row of Koopas, the tile-grid input, 3000 reservoir neurons, traces of 48 key neurons and the readout score per button combination." width="1280" height="720" loading="lazy" decoding="async" /><figcaption>Yoshi's Island 2, 2.7 s into the run: the shell Mario carried has just knocked out a Koopa. Panels: the tile grid read from RAM, all 3000 neurons, the 48 neurons with the largest readout weights, and the readout's score for each button combination. <a href="https://github.com/fekoester/mario-reservoir/tree/main/paper/figures">Source ↗</a></figcaption></figure>
 
@@ -146,7 +146,7 @@ The proposed next steps are:
 - attention-enhanced readouts like those that improved reservoir prediction (Köster et al., 2024);
 - many more levels and a stronger teacher.
 
-In [EchoMario](/projects/echomario), the follow-up work moved to such an object input with a learned transformer world model. A reservoir used as that world model planned poorly.
+In [EchoMario](/projects/echomario/), the follow-up work moved to such an object input with a learned transformer world model. A reservoir used as that world model planned poorly.
 
 ## Reproduce it
 
