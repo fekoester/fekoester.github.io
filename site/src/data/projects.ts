@@ -184,21 +184,26 @@ const base: Project[] = [
   {
     slug: 'echomario',
     title: 'EchoMario',
-    eyebrow: 'Reservoirs for control',
+    eyebrow: 'World models for control',
     category: 'Research',
     year: '2026',
     summary:
-      'Can a frozen echo-state network be the memory of an RL agent? A fixed reservoir plus a trained linear readout plays an original procedural platformer, compared against GRU, CNN and linear baselines.',
+      'A Super Mario World player that imagines the future with a learned transformer world model, plans 4 s ahead every 0.13 s, and improves on levels it has never seen by learning from its own attempts.',
     description: [
-      'The question is whether the memory an agent needs (momentum, gaps that scrolled off screen, timing of a jump) can come from a fixed random dynamical system, so that only a linear policy head has to be learned.',
-      'EchoMario ships its own procedural platformer, PPO and imitation-learning (DAgger) training, and recurrent and convolutional baselines at comparable sizes.',
+      'Imitation students reach 0.13–0.19 mean progress on held-out Super Mario World levels; the same students with an emulator lookahead reach 0.59. EchoMario asks for that lookahead without the emulator: model-predictive control inside a learned, object-centric world model (a 6-layer transformer with 5.3M weights) that reads the game’s objects and terrain from RAM.',
+      'Every decision it imagines 128 button plans 30 decisions ahead in one GPU batch, plays the first button of the best plan and plans again. Things it has (almost) never seen count as dangerous, and after each attempt at a level the world model is fine-tuned on its own play, never on a teacher’s play of those levels. The project started with frozen echo-state reservoirs as policy memory on an original toy platformer.',
+    ],
+    equations: [
+      { tex: String.raw`V = \tilde g\, s - 20\,P_{\text{dead}} + 5\,P_{\text{goal}}`, caption: 'Value of an imagined plan: ground gained (capped at 27 tiles) times predicted survival, minus a death penalty, plus a goal bonus.' },
     ],
     caveats: [
-      'This is ongoing work. Simple scripted policies (always run right and jump) are surprisingly strong on several level types, so evaluation is being tightened before any claim of a reservoir advantage.',
+      'Research in progress, on one fold: 16 held-out levels × 2 start points, one play per attempt, and one play of the same player varies by up to about 0.05. The best player (0.444) is still well below the same planner with the real game as its model (0.590), and on six levels it stalls at the same obstacle in every attempt.',
+      'The reservoir parts have no established advantage: as a world model a fixed reservoir with a linear readout reaches 0.112, and on the toy game it beats simple baselines on one stage only.',
     ],
-    tags: ['Reinforcement learning', 'Echo state networks', 'PPO', 'Imitation learning'],
+    tags: ['World models', 'Transformers', 'Model-predictive control', 'Super Mario World', 'Reservoir computing'],
     status: 'Research in progress',
-    links: [gh('EchoMario')],
+    featured: true,
+    links: [gh('EchoMario'), { label: 'v0.4.0 release + video', href: 'https://github.com/fekoester/EchoMario/releases/tag/v0.4.0' }],
   },
   {
     slug: 'causal-convolution-transformer',

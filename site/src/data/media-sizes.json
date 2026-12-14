@@ -92,30 +92,34 @@
   "h": 400
  },
  "/media/echomario/cover.webp": {
-  "w": 1280,
-  "h": 800
+  "w": 1600,
+  "h": 1000
  },
  "/media/echomario/dagger.webp": {
   "w": 1200,
   "h": 456
  },
- "/media/echomario/post-results.webp": {
-  "w": 1600,
-  "h": 593
+ "/media/echomario/dashboard.webp": {
+  "w": 1116,
+  "h": 1004
+ },
+ "/media/echomario/post-attempts.webp": {
+  "w": 1536,
+  "h": 832
+ },
+ "/media/echomario/post-hybrid.webp": {
+  "w": 1536,
+  "h": 704
+ },
+ "/media/echomario/post-toy.webp": {
+  "w": 1344,
+  "h": 704
  },
  "/media/echomario/reservoir-gaps.mp4": {
   "w": 864,
   "h": 432
  },
  "/media/echomario/reservoir-gaps.webp": {
-  "w": 864,
-  "h": 432
- },
- "/media/echomario/teacher.mp4": {
-  "w": 864,
-  "h": 432
- },
- "/media/echomario/teacher.webp": {
   "w": 864,
   "h": 432
  },
