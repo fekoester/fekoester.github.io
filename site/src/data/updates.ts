@@ -5,6 +5,11 @@ export type Update = { date: string; text: string; href?: string };
 export const updates: Update[] = [
   {
     date: '2026-12',
+    text: 'New live demo: a fixed random reservoir with an attention-enhanced readout writes Shakespeare in your browser, trained offline on the complete works.',
+    href: '/projects/reservoir-language-model/',
+  },
+  {
+    date: '2026-12',
     text: 'EchoMario 0.4: a Super Mario World player that plans inside a learned transformer world model and gets better on levels it has never seen by learning from its own attempts (0.27 → 0.44 mean progress, against a flat control).',
     href: '/projects/echomario/',
   },
