@@ -385,13 +385,7 @@ export const showcase: Record<string, Showcase> = {
     ],
   },
   'world-generation': {
-    coverVideo: m('world-generation', 'world-sim.mp4'),
     coverAlt: 'A procedurally generated island with seas, beaches, forests, mountains and snow.',
-    facts: [
-      { value: '1.30–1.42×', label: 'more food delivered by ants that follow pheromone (5 seeds)' },
-      { value: '1,059', label: 'creatures after 150k steps with fast food regrowth (default: 101)' },
-      { value: '27', label: 'generations of evolved brains in that run' },
-    ],
     demo: 'terrain',
     figures: [
       {
@@ -406,6 +400,17 @@ export const showcase: Record<string, Showcase> = {
         caption: 'The layers behind the map: height, temperature and moisture (seed 42).',
         source: repo('PWG', 'PWG'),
       },
+    ],
+  },
+  'world-simulation': {
+    coverVideo: m('world-generation', 'world-sim.mp4'),
+    coverAlt: 'Organisms moving over a Perlin-noise island while food regrows.',
+    hero: { src: m('world-generation', 'world-sim.webp'), video: m('world-generation', 'world-sim.mp4'), alt: 'Animated island with organisms moving and food regrowing.', pixel: true, dark: true },
+    facts: [
+      { value: '1,059', label: 'creatures after 150k steps with fast food regrowth (default: 101)' },
+      { value: '27', label: 'generations of evolved brains in that run' },
+    ],
+    figures: [
       {
         src: m('world-generation', 'world-sim.webp'),
         video: m('world-generation', 'world-sim.mp4'),
@@ -413,17 +418,6 @@ export const showcase: Record<string, Showcase> = {
         caption: 'World-Simulation, seed 2, evolving preset, 12,000 steps. Brightness is food; dots are organisms with a heading tick.',
         source: repo('World-Simulation', 'World-Simulation'),
         pixel: true,
-        half: true,
-        dark: true,
-      },
-      {
-        src: m('world-generation', 'ants.webp'),
-        video: m('world-generation', 'ants.mp4'),
-        alt: 'Ant colony foraging with pheromone trails.',
-        caption: 'Ant-Simulation, seed 4, 4,000 steps. Purple is pheromone (log scale), red is food, black is the nest. Searching ants are white, ants heading to food yellow, ants carrying food orange.',
-        source: repo('Ant-Simulation', 'Ant-Simulation'),
-        pixel: true,
-        half: true,
         dark: true,
       },
       {
@@ -431,6 +425,25 @@ export const showcase: Record<string, Showcase> = {
         alt: 'Population, births, generation and body statistics over 150,000 steps.',
         caption: 'Two 150,000-step runs. With 10× faster food regrowth the population grows past 1,000 and evolution runs to generation 27; with the default parameters it sits at the floor of 100, kept alive by respawns.',
         source: repo('World-Simulation', 'World-Simulation'),
+      },
+    ],
+  },
+  'ant-simulation': {
+    coverVideo: m('world-generation', 'ants.mp4'),
+    coverAlt: 'Ant colony foraging with pheromone trails between nest and food.',
+    hero: { src: m('world-generation', 'ants.webp'), video: m('world-generation', 'ants.mp4'), alt: 'Ant colony foraging with pheromone trails.', pixel: true, dark: true },
+    facts: [
+      { value: '1.30–1.42×', label: 'more food delivered by ants that follow pheromone (5 seeds)' },
+    ],
+    figures: [
+      {
+        src: m('world-generation', 'ants.webp'),
+        video: m('world-generation', 'ants.mp4'),
+        alt: 'Ant colony foraging with pheromone trails.',
+        caption: 'Ant-Simulation, seed 4, 4,000 steps. Purple is pheromone (log scale), red is food, black is the nest. Searching ants are white, ants heading to food yellow, ants carrying food orange.',
+        source: repo('Ant-Simulation', 'Ant-Simulation'),
+        pixel: true,
+        dark: true,
       },
       {
         src: m('world-generation', 'foraging.webp'),
@@ -440,4 +453,31 @@ export const showcase: Record<string, Showcase> = {
       },
     ],
   },
+  'laerc': {
+    coverAlt: 'Block diagram of a LAERC layer: a frozen reservoir feeding a learned gated readout.',
+    facts: [
+      { value: '2.089', label: 'bits/char, multi-timescale LAERC (200k params, Tiny Shakespeare, BPE-1024)' },
+      { value: '2.135', label: 'bits/char for a GPT of the same width and depth' },
+      { value: '0', label: 'gradients propagated through the reservoirs' },
+    ],
+    factsNote: 'Numbers from the LAERC repository. At 4.8M parameters on OpenWebText the GPT is clearly better.',
+  },
+  'mc-calc': {
+    coverAlt: 'Information processing capacity of an echo state network, split by polynomial degree.',
+  },
+  'mario-reservoir': {
+    coverAlt: 'Super Mario World, Yoshi’s Island 2: the reservoir agent reaching the goal.',
+  },
+  'latent-class-priors': {
+    coverAlt: 'Held-out accuracy against model width for plain, spectral-code and oracle-code models in the toy fact world.',
+    facts: [
+      { value: '1.24×', label: 'constant effective-parameter multiplier of the class code, d = 32–512 (TinyStories BPE)' },
+      { value: 't = −6.8', label: 'real vs random classes, 6 paired seeds: the gain is semantic' },
+      { value: '+0.044', label: 'nats/token: a class-bigram table hurt on FineWeb (1 seed)' },
+    ],
+  },
+  'quant-crypto': {
+    coverAlt: 'Walk-forward validation scores of the forecasting models.',
+  },
+
 };

@@ -8,6 +8,8 @@ import Lightbox from '../../components/Lightbox.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import HoverVideos from '../../components/HoverVideos.astro';
 import Demo from '../../components/demos/Demo.astro';
+import { getCollection, render } from 'astro:content';
+import { site } from '../../data/site';
 
 export function getStaticPaths() {
   return projects.map((project, i) => ({
@@ -21,15 +23,39 @@ const heroBase = project.hero ?? { src: project.cover, alt: project.coverAlt };
 const heroFig = project.figures?.find((f) => f.src === heroBase.src);
 const hero = heroFig ? { ...heroFig, ...heroBase, caption: heroFig.caption, source: heroFig.source } : heroBase;
 const figures = (project.figures ?? []).filter((f) => f !== heroFig);
+// Long-form article (src/content/posts/<slug>.md), rendered after the overview.
+const post = (await getCollection('posts')).find((p) => p.id === project.slug);
+const rendered = post ? await render(post) : undefined;
+const Article = rendered?.Content;
+const articleToc = (rendered?.headings ?? []).filter((h) => h.depth === 2).map((h) => ({ id: h.slug, label: h.text }));
+const updated = post?.data.updated;
+const words = post?.body ? post.body.split(/\s+/).length : 0;
+// (the KaTeX component import shadows the global Math object here)
+const readMinutes = globalThis.Math.max(1, globalThis.Math.round(words / 220));
+const pageUrl = new URL(`/projects/${project.slug}`, site.url).href;
+const repoLinks = (project.links ?? []).filter((l) => l.href.startsWith('https://github.com/')).map((l) => l.href);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: project.title,
+  description: post?.data.description ?? project.summary,
+  url: pageUrl,
+  image: new URL(project.cover, site.url).href,
+  author: { '@type': 'Person', name: site.name, url: site.url },
+  keywords: project.tags.join(', '),
+  ...(updated ? { dateModified: updated } : {}),
+  ...(repoLinks.length ? { isBasedOn: repoLinks.map((href) => ({ '@type': 'SoftwareSourceCode', codeRepository: href })) } : {}),
+};
 const toc = [
   { id: 'overview', label: 'Overview' },
+  ...articleToc,
   project.demo && { id: 'demo', label: 'Live demo' },
   project.equations && { id: 'math', label: 'The math' },
   figures.length && { id: 'results', label: 'Results & media' },
   project.caveats && { id: 'caveats', label: 'Caveats' },
 ].filter(Boolean) as { id: string; label: string }[];
 ---
-<BaseLayout title={`${project.title} — Felix Köster`} description={project.summary}>
+<BaseLayout title={`${project.title} — Felix Köster`} description={post?.data.description ?? project.summary} image={project.cover} type="article" jsonLd={jsonLd}>
   <section class="project-hero">
     <div class="container">
       <a class="back" href="/projects">← All projects</a>
@@ -69,6 +95,13 @@ const toc = [
         <div id="overview" class="anchor prose">
           {project.description.map((paragraph) => <p>{paragraph}</p>)}
         </div>
+
+        {Article && (
+          <div class="post prose">
+            <p class="post-meta mono">{readMinutes} min read{updated && <> · updated <time datetime={updated}>{updated}</time></>}</p>
+            <Article />
+          </div>
+        )}
 
         {project.demo && (
           <div id="demo" class="anchor block">
@@ -154,6 +187,27 @@ const toc = [
   .anchor { scroll-margin-top: 96px; }
   .prose { max-width: 760px; }
   .prose p { font-size: 1.12rem; line-height: 1.75; color: color-mix(in srgb, var(--text) 78%, var(--muted)); }
+  .post { margin-top: 36px; }
+  .post-meta { color: var(--muted); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+  .post :global(h2) { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 64px 0 18px; scroll-margin-top: 96px; }
+  .post :global(h3) { font-size: 1.3rem; margin: 40px 0 12px; scroll-margin-top: 96px; }
+  .post :global(li) { font-size: 1.08rem; line-height: 1.7; color: color-mix(in srgb, var(--text) 78%, var(--muted)); margin-bottom: 6px; }
+  .post :global(strong) { color: var(--text); }
+  .post :global(a) { color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .post :global(code) { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; background: var(--accent-soft); padding: 1px 5px; border-radius: 5px; }
+  .post :global(pre) { background: var(--media-bg); color: #e8ece6; padding: 16px 18px; border-radius: 14px; overflow-x: auto; font-size: .9rem; line-height: 1.55; }
+  .post :global(pre code) { background: none; padding: 0; color: inherit; }
+  .post :global(blockquote) { margin: 24px 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--accent); }
+  .post :global(table) { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: .95rem; display: block; overflow-x: auto; }
+  .post :global(th), .post :global(td) { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .post :global(th) { color: var(--text); font-weight: 700; border-bottom: 2px solid var(--line); }
+  .post :global(td) { color: color-mix(in srgb, var(--text) 80%, var(--muted)); }
+  .post :global(figure) { margin: 36px 0; }
+  .post :global(figure img), .post :global(figure video) { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--figure-bg); padding: 10px; }
+  .post :global(figure.dark img), .post :global(figure.dark video) { background: var(--media-bg); padding: 0; }
+  .post :global(figcaption) { margin-top: 10px; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+  .post :global(.katex-display) { overflow-x: auto; overflow-y: hidden; padding: 6px 0; }
+  .post :global(hr) { border: 0; border-top: 1px solid var(--line); margin: 48px 0; }
   .block { margin-top: 56px; }
   .block-title { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 26px; }
   .equations { display: grid; gap: 14px; }

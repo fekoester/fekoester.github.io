@@ -383,24 +383,123 @@ const base: Project[] = [
   },
   {
     slug: 'world-generation',
-    title: 'Procedural Worlds & Artificial Life',
+    title: 'PWG: Procedural World Generation',
     eyebrow: 'Simulation sandbox',
     category: 'Simulation',
     year: '2017 / 2026',
     summary:
-      'A Dwarf-Fortress-style world generator (continents, rivers, climate, spreading civilisations), an artificial-life island with evolving neural-network creatures, and a pheromone ant colony.',
+      'A Dwarf-Fortress-style world generator in C++17: seeded continents from layered noise, rivers, climate and biomes, then civilisations that found towns and spread over decades of history.',
     description: [
-      'PWG: noise continents, oceans, mountains, rivers, climate and biomes, then civilisations that settle and spread; seeded and exportable.',
-      'World-Simulation: organisms with evolving neural-network brains find food, regulate temperature, fight and breed on a Perlin-noise island.',
-      'Ant-Simulation: foraging with a single distance-weighted pheromone; in the included experiment pheromone following delivers 38% more food than a random walk.',
+      'PWG builds a continent from layered noise, carves oceans, mountains and rivers, derives temperature and moisture, assigns biomes, and then lets a handful of civilisations settle and expand. Every world is reproducible from its seed and can be exported.',
     ],
-    tags: ['C++17', 'Procedural generation', 'Artificial life'],
+    tags: ['C++17', 'Procedural generation', 'Worldbuilding', 'SFML'],
     status: 'Done',
-    links: [
-      { label: 'PWG', href: 'https://github.com/fekoester/PWG' },
-      { label: 'World-Simulation', href: 'https://github.com/fekoester/World-Simulation' },
-      { label: 'Ant-Simulation', href: 'https://github.com/fekoester/Ant-Simulation' },
+    links: [gh('PWG')],
+  },
+  {
+    slug: 'world-simulation',
+    title: 'World-Simulation: Evolving Artificial Life',
+    eyebrow: 'Artificial life',
+    category: 'Simulation',
+    year: '2017 / 2026',
+    summary:
+      'Organisms with their own neural-network brains find food, keep their body temperature in range, fight and breed on a Perlin-noise island; brains and bodies evolve by inheritance with mutation.',
+    description: [
+      'Every organism carries a small neural network and a body (size, colour, heat production, heat loss). Offspring inherit both with mutations, so behaviour and physiology evolve together under the pressure of food, temperature and competition.',
     ],
+    tags: ['C++17', 'Artificial life', 'Neuroevolution', 'SFML'],
+    status: 'Done',
+    links: [gh('World-Simulation')],
+  },
+  {
+    slug: 'ant-simulation',
+    title: 'Ant-Simulation: Pheromone Foraging',
+    eyebrow: 'Swarm intelligence',
+    category: 'Simulation',
+    year: '2017 / 2026',
+    summary:
+      'An ant colony that forages with pheromone trails: searching ants random-walk, successful ants lay trails home and outward, and the colony recruits along them. Trails beat a random walk by 30–42 % in delivered food.',
+    description: [
+      'Ants leave the nest and search; when they find food they carry it home, laying pheromone on both legs of the trip, and other ants follow the trail. A control run with pheromones switched off measures what the trails are actually worth.',
+    ],
+    tags: ['C++17', 'Agent-based simulation', 'Swarm intelligence', 'SFML'],
+    status: 'Done',
+    links: [gh('Ant-Simulation')],
+  },
+  {
+    slug: 'laerc',
+    title: 'LAERC: A Reservoir Language Model',
+    eyebrow: 'Efficient language models',
+    category: 'Research',
+    year: '2025–2026',
+    summary:
+      'A language model built from frozen random reservoirs and learned, content-dependent readouts instead of self-attention, trained with GPT-2 tokens and compared against a GPT of the same width and depth.',
+    description: [
+      'Each LAERC layer pairs a fixed random recurrent network, which carries the context as a fading memory, with a learned MLP and gate that decide token by token what to take from that state. No gradients flow through the reservoirs. It scales the idea of the reservoir-language-model paper to layered models on Tiny Shakespeare and OpenWebText.',
+    ],
+    tags: ['Reservoir computing', 'Language models', 'PyTorch', 'GPT-2 tokens'],
+    status: 'Research in progress',
+    links: [gh('LAERC'), { label: 'Related paper', href: 'https://doi.org/10.1103/sd11-x3ny' }],
+  },
+  {
+    slug: 'mc-calc',
+    title: 'MC_calc: Information Processing Capacity',
+    eyebrow: 'Reservoir computing',
+    category: 'Software',
+    year: '2020 / 2026',
+    summary:
+      'Compute the nonlinear memory capacity (information processing capacity, Dambre et al. 2012) of any reservoir computer from its recorded states: a C++ program and an equivalent NumPy package.',
+    description: [
+      'Drive a reservoir with i.i.d. inputs, record its states, and MC_calc measures how much of every Legendre-polynomial target of past inputs a linear readout can reconstruct. The capacities add up to at most the number of nodes, which turns "how good is this reservoir" into an itemised budget by degree and delay.',
+    ],
+    tags: ['Reservoir computing', 'Memory capacity', 'C++', 'NumPy'],
+    status: 'Published',
+    links: [gh('MC_calc'), { label: 'Paper (Nanophotonics)', href: 'https://doi.org/10.1515/nanoph-2022-0415' }],
+  },
+  {
+    slug: 'mario-reservoir',
+    title: 'mario-reservoir',
+    eyebrow: 'Reservoirs for control',
+    category: 'Research',
+    year: '2026',
+    summary:
+      'Reservoir-computing agents for Super Mario World (SNES, stable-retro): a frozen 3000-neuron echo state network with a ridge-regression readout, trained only on a look-ahead teacher’s labels, finishes Yoshi’s Island 2.',
+    description: [
+      'The reservoir turns the RAM tile grid around Mario into a rich dynamical state; only a linear readout is fitted, in closed form, to the actions of a planning teacher. There is no reward and no backpropagation, yet the agent completes a real SNES level on its own.',
+    ],
+    tags: ['Reservoir computing', 'Imitation learning', 'Super Mario World', 'stable-retro'],
+    status: 'Research in progress',
+    links: [gh('mario-reservoir')],
+  },
+  {
+    slug: 'latent-class-priors',
+    title: 'Word-Class Priors for LM Embeddings',
+    eyebrow: 'A complete negative result',
+    category: 'Experiment',
+    year: '2026',
+    summary:
+      'Does giving each token a vector shared with its distributional word class help a language model? Clean gains with controls on toy worlds and TinyStories, a constant 1.24× parameter multiplier, and a negative first result on FineWeb.',
+    description: [
+      'The project followed one question through four settings: synthetic fact worlds, TinyStories at the word level, TinyStories with BPE and full controls, and FineWeb with GPT-2 tokens. Random classes of the same size give nothing, so the gain is semantic; shrinking word tables toward class vectors works as empirical Bayes predicts; but on FineWeb a class-bigram table hurt exactly where it was meant to help. The project is stopped and fully documented.',
+    ],
+    tags: ['Language models', 'Embeddings', 'Empirical Bayes', 'Negative results'],
+    status: 'Done',
+    links: [gh('latent-class-priors-lm')],
+  },
+  {
+    slug: 'quant-crypto',
+    title: 'Walk-Forward Crypto Forecasting',
+    eyebrow: 'Kaggle: G-Research',
+    category: 'Experiment',
+    year: '2026',
+    summary:
+      'Short-horizon return forecasting for 14 cryptocurrencies on Kaggle’s G-Research data with honest chronological validation: a naive baseline, rolling ridge regressions and a global PyTorch MLP with asset embeddings.',
+    description: [
+      'Markets punish leakage. Every model here is evaluated walk-forward on chronological folds with the competition’s weighted Pearson correlation, and every gain is reported against a naive baseline on the same folds.',
+    ],
+    tags: ['Time series', 'Kaggle', 'Ridge regression', 'PyTorch'],
+    status: 'Done',
+    links: [gh('QuantCryptoKaggle')],
   },
 ];
 
