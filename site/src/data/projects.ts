@@ -418,7 +418,7 @@ const base: Project[] = [
     category: 'Simulation',
     year: '2017 / 2026',
     summary:
-      'An ant colony that forages with pheromone trails: searching ants random-walk, successful ants lay trails home and outward, and the colony recruits along them. Trails beat a random walk by 30–42 % in delivered food.',
+      'An ant colony that forages with pheromone trails: searching ants random-walk, successful ants lay trails home and outward, and the colony recruits along them. Trails deliver 30–44 % more food than a random walk on every seed, 38 % on average.',
     description: [
       'Ants leave the nest and search; when they find food they carry it home, laying pheromone on both legs of the trip, and other ants follow the trail. A control run with pheromones switched off measures what the trails are actually worth.',
     ],
@@ -495,7 +495,7 @@ const base: Project[] = [
     summary:
       'Short-horizon return forecasting for 14 cryptocurrencies on Kaggle’s G-Research data with honest chronological validation: a naive baseline, rolling ridge regressions and a global PyTorch MLP with asset embeddings.',
     description: [
-      'Markets punish leakage. Every model here is evaluated walk-forward on chronological folds with the competition’s weighted Pearson correlation, and every gain is reported against a naive baseline on the same folds.',
+      'Markets punish leakage. Every model here is evaluated walk-forward on chronological folds with the competition’s weighted Pearson correlation, and the best model, a global MLP, is compared against a naive baseline on exactly the same folds.',
     ],
     tags: ['Time series', 'Kaggle', 'Ridge regression', 'PyTorch'],
     status: 'Done',

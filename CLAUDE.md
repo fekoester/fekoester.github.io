@@ -15,3 +15,6 @@ preprints and work in progress clearly (e.g. EchoMario has no established reserv
 Project pages: visuals live in `site/src/data/showcase.ts` (cover, facts, figures, video loops, demo key);
 media are built by `site/tools/media/make_media.py` (see README). Facts and captions must come from the
 paper or the repository README. Demo components are in `site/src/components/demos/`.
+
+Articles: each project page has a long-form write-up in `site/src/content/posts/<slug>.md` (see README). When a project
+changes materially, update its article and its `updated` date too. Keep `/llms.txt` and the sitemap working (they are generated).

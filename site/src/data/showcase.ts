@@ -73,7 +73,7 @@ export const showcase: Record<string, Showcase> = {
       {
         src: m('reservoir-language-model', 'bpc-vs-params.webp'),
         alt: 'Test bits per character against trainable parameters for the classic reservoir, the attention-enhanced reservoir and a transformer.',
-        caption: 'Shakespeare_Res quick benchmark (2,000 steps, 256 windows of 32 characters): test bits per character against trainable parameters. The attention-enhanced reservoir is below the best-learning-rate transformer at every size of this run.',
+        caption: 'Shakespeare_Res quick benchmark (2,000 steps, 256 windows of 32 characters): test bits per character against trainable parameters. A smoke test, not a fair comparison: the deep Transformers here are not tuned (see the repository README). The paper has the controlled comparison.',
         source: repo('Shakespeare_Res', 'Shakespeare_Res'),
       },
       {
@@ -122,7 +122,7 @@ export const showcase: Record<string, Showcase> = {
     facts: [
       { value: '1', label: 'universal function for the linear memory of a whole class of delay reservoirs' },
       { value: '43.2 / 50', label: 'total information processing capacity of a 50-node tanh ESN (MC_calc example)' },
-      { value: 'IEEE TNNLS', label: 'published 2022' },
+      { value: 'IEEE TNNLS', label: 'online 2022, vol. 35 (2024)' },
     ],
     demo: 'memory',
     figures: [
@@ -433,7 +433,7 @@ export const showcase: Record<string, Showcase> = {
     coverAlt: 'Ant colony foraging with pheromone trails between nest and food.',
     hero: { src: m('world-generation', 'ants.webp'), video: m('world-generation', 'ants.mp4'), alt: 'Ant colony foraging with pheromone trails.', pixel: true, dark: true },
     facts: [
-      { value: '1.30–1.42×', label: 'more food delivered by ants that follow pheromone (5 seeds)' },
+      { value: '1.38×', label: 'more food delivered by ants that follow pheromone (mean of 5 seeds; 1.30–1.44×)' },
     ],
     figures: [
       {
@@ -448,7 +448,7 @@ export const showcase: Record<string, Showcase> = {
       {
         src: m('world-generation', 'foraging.webp'),
         alt: 'Food delivered and colony size over time, with and without pheromone following.',
-        caption: 'Do the trails help? The same colonies with pheromone following on and off, mean of five seeds: 1.30–1.42× more food with trails.',
+        caption: 'Do the trails help? The same colonies with pheromone following on and off, five seeds: 1.30–1.44× more food with trails, 1.38× on average.',
         source: repo('Ant-Simulation', 'Ant-Simulation'),
       },
     ],

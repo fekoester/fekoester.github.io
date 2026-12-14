@@ -4,6 +4,11 @@ export type Update = { date: string; text: string; href?: string };
 
 export const updates: Update[] = [
   {
+    date: '2026-12',
+    text: 'Every project now has a full write-up: the question, the method with its math, results, limitations and how to reproduce it. Seven new project pages, including a fully documented negative result on word-class priors for language models.',
+    href: '/projects/latent-class-priors',
+  },
+  {
     date: '2026-11',
     text: 'Project pages rebuilt: real figures and video loops from every repository, and 14 live demos that run in the browser.',
     href: '/projects',

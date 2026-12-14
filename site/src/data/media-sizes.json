@@ -19,6 +19,22 @@
   "w": 1280,
   "h": 800
  },
+ "/media/adaptive-sensing/post-vs-persistence.webp": {
+  "w": 1316,
+  "h": 663
+ },
+ "/media/ant-simulation/cover-640.webp": {
+  "w": 640,
+  "h": 400
+ },
+ "/media/ant-simulation/cover.webp": {
+  "w": 1600,
+  "h": 1000
+ },
+ "/media/ant-simulation/post-states.webp": {
+  "w": 1542,
+  "h": 521
+ },
  "/media/attention-enhanced-reservoir/benchmark.webp": {
   "w": 1260,
   "h": 1050
@@ -30,6 +46,10 @@
  "/media/attention-enhanced-reservoir/cover.webp": {
   "w": 1280,
   "h": 800
+ },
+ "/media/attention-enhanced-reservoir/post-vpt-vs-params.webp": {
+  "w": 1295,
+  "h": 586
  },
  "/media/causal-convolution-transformer/cover-640.webp": {
   "w": 640,
@@ -43,6 +63,10 @@
   "w": 999,
   "h": 599
  },
+ "/media/causal-convolution-transformer/post-block.webp": {
+  "w": 1600,
+  "h": 615
+ },
  "/media/ctm-cifar/cover-640.webp": {
   "w": 640,
   "h": 400
@@ -54,6 +78,10 @@
  "/media/ctm-cifar/per-tick.webp": {
   "w": 1320,
   "h": 880
+ },
+ "/media/ctm-cifar/post-eval-rules.webp": {
+  "w": 1600,
+  "h": 589
  },
  "/media/ctm-cifar/tick0-fix.webp": {
   "w": 1430,
@@ -70,6 +98,10 @@
  "/media/echomario/dagger.webp": {
   "w": 1200,
   "h": 456
+ },
+ "/media/echomario/post-results.webp": {
+  "w": 1600,
+  "h": 593
  },
  "/media/echomario/reservoir-gaps.mp4": {
   "w": 864,
@@ -95,6 +127,10 @@
   "w": 1280,
   "h": 800
  },
+ "/media/fhn-mnist/post-benchmark.webp": {
+  "w": 1600,
+  "h": 616
+ },
  "/media/gfx1010-rocblas/cover-640.webp": {
   "w": 640,
   "h": 400
@@ -103,6 +139,50 @@
   "w": 1280,
   "h": 800
  },
+ "/media/gfx1010-rocblas/post-throughput.webp": {
+  "w": 1320,
+  "h": 504
+ },
+ "/media/laerc/cover-640.webp": {
+  "w": 640,
+  "h": 400
+ },
+ "/media/laerc/cover.webp": {
+  "w": 1600,
+  "h": 1000
+ },
+ "/media/laerc/post-depth-kernels.webp": {
+  "w": 1278,
+  "h": 556
+ },
+ "/media/laerc/post-owt-curves.webp": {
+  "w": 770,
+  "h": 440
+ },
+ "/media/laerc/post-shakespeare-curves.webp": {
+  "w": 910,
+  "h": 520
+ },
+ "/media/latent-class-priors/cover-640.webp": {
+  "w": 640,
+  "h": 400
+ },
+ "/media/latent-class-priors/cover.webp": {
+  "w": 1600,
+  "h": 1000
+ },
+ "/media/latent-class-priors/post-controls.webp": {
+  "w": 1600,
+  "h": 591
+ },
+ "/media/latent-class-priors/post-k.webp": {
+  "w": 1600,
+  "h": 462
+ },
+ "/media/latent-class-priors/post-scale.webp": {
+  "w": 1600,
+  "h": 941
+ },
  "/media/llm-training-dynamics/cover-640.webp": {
   "w": 640,
   "h": 400
@@ -110,6 +190,26 @@
  "/media/llm-training-dynamics/cover.webp": {
   "w": 1280,
   "h": 800
+ },
+ "/media/mario-reservoir/cover-640.webp": {
+  "w": 640,
+  "h": 400
+ },
+ "/media/mario-reservoir/cover.webp": {
+  "w": 1600,
+  "h": 1000
+ },
+ "/media/mario-reservoir/post-brain-view.webp": {
+  "w": 1280,
+  "h": 720
+ },
+ "/media/mario-reservoir/post-memory.webp": {
+  "w": 1600,
+  "h": 566
+ },
+ "/media/mario-reservoir/post-training.webp": {
+  "w": 1600,
+  "h": 670
  },
  "/media/master-memory-function/cover-640.webp": {
   "w": 640,
@@ -127,6 +227,22 @@
   "w": 1170,
   "h": 416
  },
+ "/media/master-memory-function/post-memory-functions.webp": {
+  "w": 1162,
+  "h": 579
+ },
+ "/media/mc-calc/cover-640.webp": {
+  "w": 640,
+  "h": 400
+ },
+ "/media/mc-calc/cover.webp": {
+  "w": 1600,
+  "h": 1000
+ },
+ "/media/mc-calc/post-basis-threshold.webp": {
+  "w": 1235,
+  "h": 579
+ },
  "/media/multiplexed-networks/cover-640.webp": {
   "w": 640,
   "h": 400
@@ -138,6 +254,14 @@
  "/media/multiplexed-networks/curves.webp": {
   "w": 1440,
   "h": 504
+ },
+ "/media/multiplexed-networks/post-architecture.webp": {
+  "w": 1600,
+  "h": 644
+ },
+ "/media/multiplexed-networks/post-params.webp": {
+  "w": 1600,
+  "h": 558
  },
  "/media/neat/cover-640.webp": {
   "w": 640,
@@ -163,6 +287,10 @@
   "w": 454,
   "h": 609
  },
+ "/media/neat/post-evaluations.webp": {
+  "w": 1543,
+  "h": 521
+ },
  "/media/neat/viewer.webp": {
   "w": 1140,
   "h": 480
@@ -187,6 +315,18 @@
   "w": 1100,
   "h": 660
  },
+ "/media/oscillator-networks/post-period.webp": {
+  "w": 1283,
+  "h": 503
+ },
+ "/media/oscillator-networks/post-phases.webp": {
+  "w": 1600,
+  "h": 500
+ },
+ "/media/oscillator-networks/post-pyragas.webp": {
+  "w": 1543,
+  "h": 503
+ },
  "/media/oscillator-networks/sweep.webp": {
   "w": 1210,
   "h": 440
@@ -199,6 +339,14 @@
   "w": 1280,
   "h": 800
  },
+ "/media/paperforge/post-confidence.webp": {
+  "w": 975,
+  "h": 546
+ },
+ "/media/paperforge/post-pipeline.webp": {
+  "w": 1600,
+  "h": 461
+ },
  "/media/power-forecast-mlops/cover-640.webp": {
   "w": 640,
   "h": 400
@@ -206,6 +354,18 @@
  "/media/power-forecast-mlops/cover.webp": {
   "w": 1280,
   "h": 800
+ },
+ "/media/power-forecast-mlops/post-intervals.webp": {
+  "w": 1300,
+  "h": 494
+ },
+ "/media/power-forecast-mlops/post-mae.webp": {
+  "w": 1430,
+  "h": 507
+ },
+ "/media/power-forecast-mlops/post-pipeline.webp": {
+  "w": 1600,
+  "h": 332
  },
  "/media/primordial-particle-system/cover-640.webp": {
   "w": 640,
@@ -215,6 +375,14 @@
   "w": 1280,
   "h": 800
  },
+ "/media/primordial-particle-system/post-nucleation.webp": {
+  "w": 1413,
+  "h": 477
+ },
+ "/media/primordial-particle-system/post-step8000.webp": {
+  "w": 1110,
+  "h": 1110
+ },
  "/media/primordial-particle-system/pps.mp4": {
   "w": 760,
   "h": 760
@@ -222,6 +390,26 @@
  "/media/primordial-particle-system/pps.webp": {
   "w": 760,
   "h": 760
+ },
+ "/media/quant-crypto/cover-640.webp": {
+  "w": 640,
+  "h": 400
+ },
+ "/media/quant-crypto/cover.webp": {
+  "w": 1600,
+  "h": 1000
+ },
+ "/media/quant-crypto/post-features.webp": {
+  "w": 1350,
+  "h": 690
+ },
+ "/media/quant-crypto/post-folds.webp": {
+  "w": 1575,
+  "h": 660
+ },
+ "/media/quant-crypto/post-lift.webp": {
+  "w": 1350,
+  "h": 630
  },
  "/media/reservoir-language-model/bpc-vs-params.webp": {
   "w": 975,
@@ -242,6 +430,10 @@
  "/media/reservoir-language-model/laerc-owt.webp": {
   "w": 770,
   "h": 440
+ },
+ "/media/reservoir-language-model/post-paper-results.webp": {
+  "w": 960,
+  "h": 360
  },
  "/media/reservoir-language-model/radius-sweep.webp": {
   "w": 715,
@@ -271,6 +463,22 @@
   "w": 1320,
   "h": 462
  },
+ "/media/world-generation/post-climate-fields.webp": {
+  "w": 1335,
+  "h": 418
+ },
+ "/media/world-generation/post-history.mp4": {
+  "w": 640,
+  "h": 488
+ },
+ "/media/world-generation/post-history.webp": {
+  "w": 640,
+  "h": 488
+ },
+ "/media/world-generation/post-towns.webp": {
+  "w": 1543,
+  "h": 503
+ },
  "/media/world-generation/pwg-layers.webp": {
   "w": 1031,
   "h": 260
@@ -286,5 +494,17 @@
  "/media/world-generation/world-sim.webp": {
   "w": 750,
   "h": 750
+ },
+ "/media/world-simulation/cover-640.webp": {
+  "w": 640,
+  "h": 400
+ },
+ "/media/world-simulation/cover.webp": {
+  "w": 1600,
+  "h": 1000
+ },
+ "/media/world-simulation/post-deaths.webp": {
+  "w": 1413,
+  "h": 425
  }
 }
