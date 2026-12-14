@@ -3,7 +3,7 @@ import DemoFrame from '../DemoFrame.astro';
 ---
 <DemoFrame title="Reweight the data, watch the books balance">
   <div slot="intro">
-    <p>Patterns follow a Zipf law. Each pattern’s loss falls by β = 0.5 nats per e-fold of exposures, the law measured on TinyStories. Sample the training data from <i>q ∝ p<sup>T</sup></i> instead of <i>p</i>: T &lt; 1 upsamples rare patterns, T &gt; 1 the frequent ones. Then score on the natural distribution, as in deployment.</p>
+    <p>Patterns follow a Zipf law. Each pattern’s loss falls by β = 0.108 nats per e-fold of its own exposures, the law measured in the experiments below. Sample the training data from <i>q ∝ p<sup>T</sup></i> instead of <i>p</i>: T &lt; 1 upsamples rare patterns, T &gt; 1 the frequent ones. Then score on the natural distribution, as in deployment. This is the naive exposure-law model; measured networks respond to a loss weighting far less, see below.</p>
   </div>
   <div class="exposure" data-demo="exposure">
     <div class="demo-controls">
@@ -27,7 +27,7 @@ import DemoFrame from '../DemoFrame.astro';
   import { setupCanvas, palette, onThemeChange, axes, bindRange } from '../../lib/demo';
 
   document.querySelectorAll<HTMLElement>('[data-demo="exposure"]').forEach((root) => {
-    const K = 2000, beta = 0.5;
+    const K = 2000, beta = 0.108;
     const c1 = setupCanvas(root.querySelector<HTMLCanvasElement>('.c1')!, 1.45, () => draw());
     const c2 = setupCanvas(root.querySelector<HTMLCanvasElement>('.c2')!, 1.45, () => draw());
     let T = 0.6, s = 1.0;
@@ -60,7 +60,7 @@ import DemoFrame from '../DemoFrame.astro';
         const d = new Float64Array(K);
         let lo = 0, hi = 0;
         for (let i = 0; i < K; i++) { d[i] = -beta * Math.log(q[i] / p[i]); lo = Math.min(lo, d[i]); hi = Math.max(hi, d[i]); }
-        const m = Math.max(0.5, Math.ceil(Math.max(-lo, hi) * 2) / 2);
+        const m = Math.max(0.1, Math.ceil(Math.max(-lo, hi) * 10) / 10);
         const box = { x: 54, y: 16, w: w - 70, h: h - 58 };
         const ticks = [-m, -m / 2, 0, m / 2, m];
         const { tx, ty } = axes(ctx, box, [1, K], [-m, m], {
@@ -93,11 +93,11 @@ import DemoFrame from '../DemoFrame.astro';
         ctx.fillStyle = pal.surface; ctx.fillRect(0, 0, w, h);
         const ts: number[] = [], ls: number[] = [];
         for (let t = 0.3; t <= 1.801; t += 0.02) { ts.push(t); ls.push(beta * kl(p, reweight(p, t))); }
-        const ymax = Math.max(0.05, Math.max(...ls)) * 1.1;
+        const ymax = Math.max(0.01, Math.max(...ls)) * 1.1;
         const box = { x: 54, y: 16, w: w - 70, h: h - 58 };
         const { tx, ty } = axes(ctx, box, [0.3, 1.8], [0, ymax], {
-          color: pal.muted, grid: pal.line, xticks: [0.5, 1, 1.5], yticks: [0, ymax / 2, ymax].map((v) => +v.toFixed(2)),
-          xlabel: 'sampling temperature T', ylabel: 'Δ expected loss (nats)', yfmt: (v) => v.toFixed(2),
+          color: pal.muted, grid: pal.line, xticks: [0.5, 1, 1.5], yticks: [0, ymax / 2, ymax].map((v) => +v.toFixed(3)),
+          xlabel: 'sampling temperature T', ylabel: 'Δ expected loss (nats)', yfmt: (v) => v.toFixed(3),
         });
         ctx.strokeStyle = pal.accent; ctx.lineWidth = 2.5; ctx.beginPath();
         ts.forEach((t, i) => (i ? ctx.lineTo(tx(t), ty(ls[i])) : ctx.moveTo(tx(t), ty(ls[i]))));

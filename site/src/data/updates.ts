@@ -5,6 +5,11 @@ export type Update = { date: string; text: string; href?: string };
 export const updates: Update[] = [
   {
     date: '2026-12',
+    text: 'The physics of LLM training, tested: a small GPT on a language with exactly known probabilities. The exposure law holds, no data reweighting wins, Muon travels the same learning path faster, and momentum is inertia. Code, logs and every figure are public.',
+    href: '/projects/llm-training-dynamics/',
+  },
+  {
+    date: '2026-12',
     text: 'A short Japanese overview page (日本語), and a "Cite this work" block with BibTeX on every project page backed by a paper.',
     href: '/ja/',
   },

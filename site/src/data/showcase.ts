@@ -53,10 +53,10 @@ export const showcase: Record<string, Showcase> = {
   'llm-training-dynamics': {
     coverAlt: 'Heavy-ball trajectories descending a curved loss valley, drawn over its contour lines.',
     facts: [
-      { value: '0.5 nats', label: 'loss drop per e-fold of exposures to a pattern (TinyStories)' },
-      { value: '1.36×', label: 'data-equivalent gain of Muon over AdamW at 2.6M parameters' },
-      { value: '≤ 0.05', label: 'nats residual: LR, β₂, width and depth only change the speed' },
-      { value: '344k–27M', label: 'parameters measured so far; larger runs in progress' },
+      { value: '0.108', label: 'nats per e-fold of exposures: a token type’s loss depends on how often it was seen' },
+      { value: '+0.003 to +0.195', label: 'nats: every loss weighting costs natural-text loss, as Gibbs’ inequality says' },
+      { value: '1.5×', label: 'data-equivalent gain of Muon over AdamW late in training (3 seeds each)' },
+      { value: '0.045', label: 'nats seed noise: lr, β₂, width, depth and Muon all stay on one learning path' },
     ],
     demo: 'exposure',
   },

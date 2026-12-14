@@ -35,34 +35,35 @@ const base: Project[] = [
     summary:
       'Transformer computation and training written as one action principle, then tested: what actually speeds up language-model training at fixed compute, and what provably cannot.',
     description: [
-      'Forward pass, backpropagation and gradient descent all follow as Euler–Lagrange equations of one action. The state x and the adjoint λ live in depth s; the weights move in a second, slow time t. In this picture the data enters as a source term and the optimizer’s metric as the kinetic term. That separation turns out to be the useful one in practice.',
-      'Data reweighting is zero-sum. On TinyStories the loss on a pattern falls logarithmically with how often it has been seen (about 0.5 nats per e-fold of exposures), and forgetting is weak. With that law, Gibbs’ inequality says the natural data distribution is already the optimal sampling distribution. Measured: upsampling rare stories gains on rare patterns exactly what it loses on frequent ones.',
-      'There is one universal trajectory. Learning rate, Adam β₂, width and depth only change the speed along a single per-pattern loss trajectory (residuals ≤ 0.05 nats). Only the optimizer metric changes the path itself. Muon is worth about 1.36× the data of AdamW at 2.6M parameters, with extra gain on rare patterns.',
-      'Linear response of training: switching a token weighting off late in training is described by a two-timescale relaxation model. Fitted on nine switch points, it predicts the optimal switch time that the experiments then show.',
-      'Current work: a new optimizer metric, aimed at rare tokens, that adds to Muon’s gain at 2.6M–27M parameters. It is being tested at 30M–124M parameters on FineWeb. Details follow once those runs are in.',
+      'Forward pass, backpropagation and gradient descent all follow as Euler–Lagrange equations of one action. The state x and the adjoint λ live in depth s; the weights move in a second, slow time t, and SGD with momentum is the exact discretisation of a damped particle. The picture makes concrete predictions about what can and cannot speed up training. They are tested here on a 0.66M-parameter GPT trained on a synthetic language whose next-token probabilities are known exactly, so every loss is the exact excess over the best possible model, per token type.',
+      'The exposure law holds. The loss on a token type falls with the number of times that type itself has been seen, ℓ ≃ ℓ₀ − β ln c with β = 0.108 ± 0.003 nats per e-fold (three seeds). With that law, Gibbs’ inequality says no reweighting of the data can beat the natural distribution. Measured, after recalibrating every model’s output prior: weightings w ∝ p^(−α) cost +0.003, +0.016 and +0.195 nats for α = 0.25, 0.5 and 1. Gibbs holds, but not as the naive law says: 90–95 % of ln w goes into a shifted output prior, rare types gain about ten times less than predicted, and starving frequent types costs in full. Heavy-ball SGD gives the same numbers as AdamW, so this is not an Adam artefact.',
+      'One path, travelled at different speeds. Plotted against the global loss, every frequency bucket follows the same path whatever the learning rate, Adam β₂, width or depth: all within the seed noise floor of 0.045 nats. The prediction that only the optimizer’s metric bends that path fails at this scale: Muon stays on it too, but travels it faster, reaching AdamW’s final loss with about 1.5× fewer tokens (0.1467 ± 0.0013 against 0.1557 ± 0.0009 nats, three seeds each).',
+      'Momentum is inertia. At a fixed effective learning rate η/(1−β), an inertia of 5–10 steps tracks small-step gradient flow best; shorter means unstable raw steps, longer means lag. Switching a loss weighting off has no optimal time: the earlier the better. The output prior relaxes within tens of steps, the representation’s cost over thousands.',
+      'Current work: the same questions on natural text and larger models. Results will appear here once they can be checked in public code.',
     ],
     equations: [
       {
         tex: String.raw`\mathcal{S}[x,\lambda,\theta] = \Big\langle \sum_i \ell_i\big(Ux_i(1)\big) + \sum_i \int_0^1 \lambda_i(s)\cdot\big(\partial_s x_i - f_i(x,\theta(s))\big)\,ds \Big\rangle_{\text{data}}`,
-        caption: 'Action over depth s. δS/δλ = 0 is the forward pass, δS/δx = 0 is backpropagation, δS/δθ = 0 is a trained network.',
+        caption: 'Action over depth s. δS/δλ = 0 is the forward pass, δS/δx = 0 is backpropagation, δS/δθ = 0 is a trained network. Checked numerically: the hand-integrated costate gives autograd’s gradients to 10⁻¹⁵.',
       },
       {
         tex: String.raw`\mathcal{A} = \int dt\; e^{\gamma t}\Big(\tfrac{m}{2}\lVert\partial_t\theta\rVert^2 - \mathcal{S}\Big) \;\Longrightarrow\; m\,\ddot\theta + m\gamma\,\dot\theta = -\frac{\delta\mathcal{S}}{\delta\theta}`,
-        caption: 'Training as motion in a second time: SGD with momentum. The limit m → 0 at fixed mγ = 1/η is gradient flow. x and λ have no kinetic term, which encodes the infinite separation between computing and learning.',
+        caption: 'Training as motion in a second time: discretised with step Δt this is heavy-ball SGD with β = 1/(1+γΔt) and η/(1−β) = Δt/(mγ). The limit m → 0 at fixed mγ is gradient flow. x and λ have no kinetic term, which encodes the infinite separation between computing and learning.',
       },
       {
-        tex: String.raw`\ell(c) \simeq \ell_0 - \beta \ln c \;\;\Rightarrow\;\; L(q) = \text{const} - \beta \sum_i p_i \ln q_i \;\ge\; L(p)`,
-        caption: 'Exposure law and why reweighting the data cannot help: Gibbs’ inequality puts the minimum at q = p.',
+        tex: String.raw`\ell(c) \simeq \ell_0 - \beta \ln c \;\;\Rightarrow\;\; L(q) = L(p) + \beta\,\mathrm{KL}(p\,\Vert\,q) \;\ge\; L(p)`,
+        caption: 'Exposure law and why reweighting the data cannot help: Gibbs’ inequality puts the minimum at q = p. Measured β = 0.108 nats per e-fold.',
       },
       {
-        tex: String.raw`L(x) = L_\infty - A\,e^{-x/\tau_{\text{gain}}} + B\,e^{-x/\tau_{\text{bias}}},\qquad x^* \simeq \tau_{\text{bias}}\ln\frac{B\,\tau_{\text{gain}}}{A\,\tau_{\text{bias}}}`,
-        caption: 'Two-timescale response to switching a token weighting off with learning-rate budget x left. The predicted optimum x* matches the measured one.',
+        tex: String.raw`\arg\min_q\; \Big\langle \sum_y p(y\mid x)\,w_y\big(-\log q(y\mid x)\big)\Big\rangle \;=\; \frac{w_y\,p(y\mid x)}{\sum_{y'} w_{y'}\,p(y'\mid x)}`,
+        caption: 'A weighted cross-entropy is minimised by a shifted output prior, not by p (logit adjustment). Measured: the network puts 90–95 % of ln w there, and changes its representation far less.',
       },
     ],
     caveats: [
-      'The action framework (forward pass, adjoint, gradient flow, SDE picture) assembles standard results. Writing it as one object with generation as the omitted boundary term is ours, but we do not claim it is new.',
-      'Measurements so far use small models (344k to 27M parameters) on Tiny Shakespeare and TinyStories with few seeds. The larger-scale runs are still in progress.',
+      'The action framework (forward pass, adjoint, gradient flow, heavy ball) assembles standard results: LeCun 1988, the adjoint method, Polyak 1964. Writing it as one object is ours, but we do not claim it is new.',
+      'All measurements are on one small model (0.66M parameters, width and depth variants up to 1.3M) and one synthetic language, 16M tokens, a constant learning rate and no weight decay; most variants have one seed, the key comparisons three. Natural text and larger models may behave differently.',
     ],
+    links: [gh('llm-training-physics')],
     tags: ['LLM training', 'Optimizers', 'Statistical physics', 'Muon', 'PyTorch'],
     status: 'Research in progress',
     featured: true,
