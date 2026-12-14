@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+const items = [
+  { href: '/projects/reservoir-language-model/', title: 'リザバーコンピューティングによる言語モデル', note: 'Phys. Rev. Applied 26, 024051 (2026)。ブラウザ上で動くデモあり' },
+  { href: '/projects/attention-enhanced-reservoir/', title: 'アテンション強化リザバーコンピューティング', note: 'Phys. Rev. Applied 22, 014039 (2024)' },
+  { href: '/projects/master-memory-function/', title: '遅延系リザバーの記憶容量：マスターメモリ関数', note: 'IEEE TNNLS 35, 7712 (2024)' },
+  { href: '/projects/llm-training-dynamics/', title: 'LLM の学習ダイナミクス', note: '作用原理による定式化（研究ノート）' },
+  { href: '/projects/echomario/', title: 'EchoMario：学習した世界モデルで未来を想像してプレイするエージェント', note: 'Super Mario World（SNES）、研究中' },
+  { href: '/projects/', title: 'すべてのプロジェクト（24件）', note: '各プロジェクトに数式・図・再現手順つきの解説記事' },
+];
+---
+<BaseLayout
+  title="Felix Köster — 理論物理学 × 機械学習"
+  description="Felix Köster（理論物理学者・機械学習研究者、東京）。リザバーコンピューティング、言語モデル、LLM の学習ダイナミクス、非線形力学。論文と公開コード。"
+  lang="ja"
+  alternates={[{ lang: 'en', href: '/' }, { lang: 'ja', href: '/ja/' }, { lang: 'x-default', href: '/' }]}
+>
+  <section class="section">
+    <div class="container ja">
+      <p class="kicker">日本語</p>
+      <h1>Felix Köster</h1>
+      <p class="lede">理論物理学者・機械学習研究者。東京在住。</p>
+      <p>学習する機械を物理系として捉えて研究しています。一つ目のテーマは、学習しない固定された力学系（リザバー）がどこまで計算できるか。遅延系リザバーの理論から、文章を生成するリザバー計算機まで扱っています。二つ目のテーマは、大規模言語モデル（LLM）の学習を一つの作用原理として記述し、何が学習を本当に速くするのかを調べることです。</p>
+      <p>ベルリン工科大学（TU Berlin）で理論物理学の博士号を取得し、その後、埼玉大学で日本学術振興会（JSPS）特別研究員・博士研究員として研究しました。</p>
+      <h2>主な研究</h2>
+      <ul class="list">
+        {items.map((i) => <li><a href={i.href}>{i.title}</a><span>{i.note}</span></li>)}
+      </ul>
+      <p class="note">各ページの記事は英語です。コードはすべて <a href={site.links.github}>GitHub</a> で公開しています。論文一覧は <a href="/research/">Publications</a>、経歴は <a href="/cv/">CV</a> をご覧ください。ORCID: <a href={site.links.orcid} rel="me">0000-0002-3577-3690</a></p>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .ja { max-width: 820px; }
+  .ja p { font-size: 1.08rem; line-height: 1.9; }
+  .ja h2 { margin-top: 2.2rem; }
+  .list { list-style: none; padding: 0; display: grid; gap: 14px; }
+  .list li { display: grid; gap: 2px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-strong); }
+  .list a { font-weight: 700; }
+  .list span { color: var(--muted); font-size: .92rem; }
+  .note { color: var(--muted); }
+</style>

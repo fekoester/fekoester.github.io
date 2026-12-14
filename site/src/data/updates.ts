@@ -5,6 +5,11 @@ export type Update = { date: string; text: string; href?: string };
 export const updates: Update[] = [
   {
     date: '2026-12',
+    text: 'A short Japanese overview page (日本語), and a "Cite this work" block with BibTeX on every project page backed by a paper.',
+    href: '/ja/',
+  },
+  {
+    date: '2026-12',
     text: 'New live demo: a fixed random reservoir with an attention-enhanced readout writes Shakespeare in your browser, trained offline on the complete works.',
     href: '/projects/reservoir-language-model/',
   },

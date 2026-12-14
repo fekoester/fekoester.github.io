@@ -4,6 +4,8 @@
 
 I treat learning machines as physical systems. One line of work asks how much a fixed, untrained dynamical system can compute: reservoir computing, up to reservoir language models. The other writes LLM training as an action principle and uses it to find what actually makes training faster.
 
+Also written: Felix Koester, Felix Koster. ORCID: https://orcid.org/0000-0002-3577-3690. The full text of every article is in https://fekoester.github.io/llms-full.txt.
+
 ## Projects
 
 - [The Physics of LLM Training](https://fekoester.github.io/projects/llm-training-dynamics/): Transformer computation and training written as one action principle, then tested: what actually speeds up language-model training at fixed compute, and what provably cannot.

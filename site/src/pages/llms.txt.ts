@@ -13,6 +13,8 @@ export const GET: APIRoute = () => {
     '',
     site.intro,
     '',
+    `Also written: ${site.alternateNames.slice(0, 2).join(', ')}. ORCID: ${site.links.orcid}. The full text of every article is in ${abs('/llms-full.txt')}.`,
+    '',
     '## Projects',
     '',
     ...projects.map((p) => {

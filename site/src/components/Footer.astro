@@ -9,9 +9,11 @@ const year = new Date().getFullYear();
       <p>Theoretical physics × machine learning. Built with Astro, hosted on GitHub Pages.</p>
     </div>
     <div class="links">
-      {site.links.github && <a href={site.links.github}>GitHub</a>}
+      {site.links.github && <a href={site.links.github} rel="me">GitHub</a>}
       {site.links.linkedin && <a href={site.links.linkedin}>LinkedIn</a>}
       {site.links.scholar && <a href={site.links.scholar}>Scholar</a>}
+      {site.links.orcid && <a href={site.links.orcid} rel="me">ORCID</a>}
+      <a href="/ja/" hreflang="ja" lang="ja">日本語</a>
       {site.links.email && <a href={site.links.email}>Email</a>}
     </div>
     <div class="copyright">© {year} {site.name} · Last updated {site.updated}</div>

@@ -10,6 +10,7 @@ import HoverVideos from '../../components/HoverVideos.astro';
 import Demo from '../../components/demos/Demo.astro';
 import { getCollection, render } from 'astro:content';
 import { site } from '../../data/site';
+import { citations } from '../../data/citations';
 
 export function getStaticPaths() {
   return projects.map((project, i) => ({
@@ -41,7 +42,9 @@ const jsonLd = {
   description: post?.data.description ?? project.summary,
   url: pageUrl,
   image: new URL(project.cover, site.url).href,
-  author: { '@type': 'Person', name: site.name, url: site.url },
+  author: { '@id': `${site.url}/#person`, '@type': 'Person', name: site.name, url: site.url },
+  publisher: { '@id': `${site.url}/#person` },
+  isPartOf: { '@id': `${site.url}/#website` },
   keywords: project.tags.join(', '),
   ...(updated ? { dateModified: updated } : {}),
   ...(repoLinks.length ? { isBasedOn: repoLinks.map((href) => ({ '@type': 'SoftwareSourceCode', codeRepository: href })) } : {}),
@@ -53,6 +56,7 @@ const toc = [
   project.equations && { id: 'math', label: 'The math' },
   figures.length && { id: 'results', label: 'Results & media' },
   project.caveats && { id: 'caveats', label: 'Caveats' },
+  citations[project.slug] && { id: 'cite', label: 'Cite' },
 ].filter(Boolean) as { id: string; label: string }[];
 ---
 <BaseLayout title={`${project.title} — Felix Köster`} description={post?.data.description ?? project.summary} image={project.cover} type="article" jsonLd={jsonLd}>
@@ -145,6 +149,12 @@ const toc = [
             <ul>{project.highlights.map((item) => <li>{item}</li>)}</ul>
           </div>
         )}
+        {citations[project.slug] && (
+          <div id="cite" class="anchor block cite">
+            <div class="cite-head"><p class="kicker">Cite this work</p><button class="cite-copy" type="button">Copy BibTeX</button></div>
+            <pre class="cite-bib">{citations[project.slug]}</pre>
+          </div>
+        )}
       </article>
     </div>
   </section>
@@ -162,7 +172,18 @@ const toc = [
   <HoverVideos />
 </BaseLayout>
 
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.cite-copy').forEach((b) => b.addEventListener('click', async () => {
+    const text = b.closest('.cite')?.querySelector('pre')?.textContent ?? '';
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Select and copy'; }
+    setTimeout(() => (b.textContent = 'Copy BibTeX'), 1600);
+  }));
+</script>
+
 <style>
+  .cite-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .cite-copy { border: 1px solid var(--line); background: var(--surface-strong); color: var(--text); border-radius: 999px; padding: 6px 14px; font-size: .82rem; cursor: pointer; }
+  .cite-bib { margin: 10px 0 0; padding: 16px 18px; border-radius: 14px; background: var(--media-bg); color: #eef1ea; font-size: .82rem; line-height: 1.5; overflow-x: auto; }
   .project-hero { padding: 46px 0 40px; }
   .back { display: inline-block; color: var(--muted); margin-bottom: 40px; font-size: .9rem; font-weight: 650; }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }

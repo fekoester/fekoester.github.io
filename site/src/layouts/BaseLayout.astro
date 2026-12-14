@@ -10,22 +10,45 @@ interface Props {
   image?: string; // path under public/ for the social-preview card (default: the site card)
   type?: 'website' | 'article';
   jsonLd?: Record<string, unknown>; // page-specific schema.org structured data
+  lang?: string;
+  alternates?: { lang: string; href: string }[]; // hreflang links to translated pages
 }
-const { title = site.title, description = site.description, image, type = 'website', jsonLd } = Astro.props;
+const { title = site.title, description = site.description, image, type = 'website', jsonLd, lang = 'en', alternates = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url);
 const ogImage = new URL(image ?? '/og-card.png', site.url).href;
 const personLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': `${site.url}/#person`,
   name: site.name,
+  alternateName: site.alternateNames,
+  givenName: 'Felix',
+  familyName: 'Köster',
   url: site.url,
+  image: `${site.url}/og-card.png`,
   jobTitle: 'Theoretical physicist and machine-learning researcher',
-  knowsAbout: ['Machine learning', 'Large language models', 'Reservoir computing', 'Nonlinear dynamics', 'Theoretical physics'],
-  sameAs: [site.links.github, site.links.scholar, site.links.linkedin].filter(Boolean),
+  description: site.description,
+  identifier: { '@type': 'PropertyValue', propertyID: 'ORCID', value: '0000-0002-3577-3690', url: site.links.orcid },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'Technische Universität Berlin', sameAs: 'https://www.tu.berlin' },
+    { '@type': 'CollegeOrUniversity', name: 'Saitama University', sameAs: 'https://www.saitama-u.ac.jp' },
+  ],
+  homeLocation: { '@type': 'Place', name: site.location },
+  knowsAbout: ['Machine learning', 'Large language models', 'LLM training dynamics', 'Reservoir computing', 'Echo state networks', 'World models', 'Nonlinear dynamics', 'Delay-differential equations', 'Theoretical physics'],
+  sameAs: [site.links.github, site.links.orcid, site.links.scholar, site.links.linkedin].filter(Boolean),
+};
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  name: site.title,
+  url: site.url,
+  inLanguage: 'en',
+  author: { '@id': `${site.url}/#person` },
 };
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -47,7 +70,10 @@ const personLd = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd ?? personLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteLd)} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={new URL(a.href, site.url).href} />)}
     <title>{title}</title>
     <script is:inline>
       (() => {

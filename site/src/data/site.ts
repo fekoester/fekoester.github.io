@@ -1,5 +1,7 @@
 export const site = {
   name: 'Felix Köster',
+  // Spellings people search for: the umlaut is often written oe or dropped.
+  alternateNames: ['Felix Koester', 'Felix Koster', 'F. Köster', 'F. Koester'],
   shortName: 'FK',
   title: 'Felix Köster — Theoretical Physics × Machine Learning',
   description:
@@ -13,6 +15,7 @@ export const site = {
     github: 'https://github.com/fekoester',
     linkedin: '',
     scholar: '',
+    orcid: 'https://orcid.org/0000-0002-3577-3690',
     email: '',
   },
   // Bump whenever the site content changes meaningfully.

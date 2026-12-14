@@ -8,7 +8,7 @@ import { featuredProjects } from '../data/projects';
 import { selectedPublications, publications } from '../data/publications';
 import { updates } from '../data/updates';
 ---
-<BaseLayout>
+<BaseLayout alternates={[{ lang: "en", href: "/" }, { lang: "ja", href: "/ja/" }, { lang: "x-default", href: "/" }]}>
   <section class="hero">
     <div class="container">
       <p class="kicker">{site.location} · Independent research</p>

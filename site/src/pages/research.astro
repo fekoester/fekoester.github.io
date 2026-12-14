@@ -5,8 +5,35 @@ import { publications } from '../data/publications';
 import { site } from '../data/site';
 const journal = publications.filter((p) => p.status === 'Journal');
 const preprints = publications.filter((p) => p.status === 'Preprint');
+// Publications as schema.org records, all linked to the one author entity of the site.
+const me = `${site.url}/#person`;
+const pubLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Publications by Felix Köster',
+  itemListElement: publications.map((p, i) => {
+    const doi = p.links?.find((l) => l.label === 'DOI')?.href;
+    const arxiv = p.links?.find((l) => l.label === 'arXiv')?.href;
+    const code = p.links?.find((l) => l.label === 'Code')?.href;
+    return {
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'ScholarlyArticle',
+        headline: p.title,
+        name: p.title,
+        author: p.authors.split(', ').map((a) => (a === site.name ? { '@id': me, '@type': 'Person', name: a } : { '@type': 'Person', name: a })),
+        datePublished: p.year,
+        isPartOf: { '@type': 'Periodical', name: p.venue.replace(/\s+\d.*$/, '') },
+        ...(doi ? { identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: doi.replace('https://doi.org/', '') }, url: doi } : arxiv ? { url: arxiv } : {}),
+        sameAs: [doi, arxiv].filter(Boolean),
+        ...(code ? { isBasedOn: { '@type': 'SoftwareSourceCode', codeRepository: code } } : {}),
+      },
+    };
+  }),
+};
 ---
-<BaseLayout title="Publications — Felix Köster" description="Publications by Felix Köster on reservoir computing, delay systems, attention-enhanced reservoirs and reservoir language models.">
+<BaseLayout title="Publications — Felix Köster" description="Publications by Felix Köster (Koester) on reservoir computing, delay systems, attention-enhanced reservoirs and reservoir language models." jsonLd={pubLd}>
   <section class="section research-hero">
     <div class="container">
       <p class="kicker">Publications</p>

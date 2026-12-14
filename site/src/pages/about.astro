@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
 ---
-<BaseLayout title="About — Felix Köster" description="About Felix Köster: theoretical physicist and machine-learning researcher based in Tokyo.">
+<BaseLayout title="About — Felix Köster" description="About Felix Köster (Koester): theoretical physicist and machine-learning researcher based in Tokyo. PhD TU Berlin, postdoc at Saitama University.">
   <section class="section about-hero">
     <div class="container">
       <p class="kicker">About</p>
@@ -16,16 +16,19 @@ import { site } from '../data/site';
         <span><b>Field</b> physics × ML</span>
         <span><b>PhD</b> TU Berlin</span>
         <span><b>Postdoc</b> Saitama Univ.</span>
+        <span><b>Name</b> Köster, also written Koester</span>
+        <span><b>ORCID</b> <a href={site.links.orcid} rel="me">0000-0002-3577-3690</a></span>
       </div>
       <article>
         <p>I trained as a theoretical physicist at TU Berlin, where my PhD was on delay-based reservoir computing: how a single nonlinear node with delayed feedback can act as a high-dimensional computer, and what its memory and processing capacity actually are.</p>
         <p>As a postdoc and JSPS fellow at Saitama University in Japan I moved toward machine learning proper: attention-enhanced reservoirs, reservoirs that learn several dynamical systems at once, and reservoir computers as language models. I now work on large language models in industry in Tokyo.</p>
         <p>What connects all of it is a physicist’s habit: reduce the system to the mechanism that matters, write down the equations, then build the smallest thing that tests them. That is why many projects here are also small simulations or from-scratch reimplementations.</p>
         <p>Everything on this site is independent or academic work with public code. Industry work is not shown here.</p>
-        {(site.links.email || site.links.github) && (
+        {(site.links.email || site.links.github || site.links.orcid) && (
           <div class="button-row">
             {site.links.email && <a class="button primary" href={site.links.email}>Get in touch</a>}
-            {site.links.github && <a class="button" href={site.links.github}>GitHub ↗</a>}
+            {site.links.github && <a class="button" href={site.links.github} rel="me">GitHub ↗</a>}
+            {site.links.orcid && <a class="button" href={site.links.orcid} rel="me">ORCID ↗</a>}
           </div>
         )}
       </article>
