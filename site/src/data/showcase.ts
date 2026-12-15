@@ -472,6 +472,11 @@ export const showcase: Record<string, Showcase> = {
   },
   'mario-reservoir': {
     coverAlt: 'Super Mario World, Yoshi’s Island 2: the reservoir agent reaching the goal.',
+    facts: [
+      { value: '24,008', label: 'trained numbers: a linear readout fitted in closed form, no reward, no backprop' },
+      { value: '38 ± 6 %', label: 'of a level on seven training levels, five reservoirs (bunny-hop baseline: 35 %)' },
+      { value: '10 %', label: 'on seven held-out levels: no transfer (baseline 12 %)' },
+    ],
   },
   'latent-class-priors': {
     coverAlt: 'Held-out accuracy against model width for plain, spectral-code and oracle-code models in the toy fact world.',

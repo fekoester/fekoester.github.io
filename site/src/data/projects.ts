@@ -472,10 +472,11 @@ const base: Project[] = [
       'Reservoir-computing agents for Super Mario World (SNES, stable-retro): a frozen 3000-neuron echo state network with a ridge-regression readout, trained only on a look-ahead teacher’s labels, finishes Yoshi’s Island 2.',
     description: [
       'The reservoir turns the RAM tile grid around Mario into a rich dynamical state; only a linear readout is fitted, in closed form, to the actions of a planning teacher. There is no reward and no backpropagation, yet the agent completes a real SNES level on its own.',
+      'The preprint (arXiv:2612.21265) reports the full picture with its floor: on seven training levels the best variant reaches 38 ± 6 % of a level over five random reservoirs (best 48 %), on par with a bunny-hopping baseline (35 %). The reservoir’s benefit appears to come from its fading memory rather than its recurrent connections, and the agent does not transfer to held-out levels.',
     ],
     tags: ['Reservoir computing', 'Imitation learning', 'Super Mario World', 'stable-retro'],
-    status: 'Research in progress',
-    links: [gh('mario-reservoir')],
+    status: 'Published',
+    links: [gh('mario-reservoir'), { label: 'arXiv', href: 'https://arxiv.org/abs/2612.21265' }],
   },
   {
     slug: 'latent-class-priors',

@@ -1,5 +1,15 @@
-// BibTeX for projects that have a journal paper. Checked against the Crossref records of the DOIs (2026-12-14).
+// BibTeX for projects that have a paper. Journal entries checked against the Crossref records of the DOIs (2026-12-14),
+// the arXiv entry against the arXiv API record (2026-12-15; its DataCite DOI was not registered yet).
 export const citations: Record<string, string> = {
+  'mario-reservoir': `@misc{koester2026mario,
+  author        = {K{\\"o}ster, Felix},
+  title         = {Reservoir computing plays {Super Mario World}: a frozen echo state network trained by imitating a save-state planner},
+  year          = {2026},
+  eprint        = {2612.21265},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.NE},
+  url           = {https://arxiv.org/abs/2612.21265}
+}`,
   'reservoir-language-model': `@article{koester2026reservoir,
   author  = {K{\\"o}ster, Felix and Uchida, Atsushi},
   title   = {Reservoir computing as a language model},

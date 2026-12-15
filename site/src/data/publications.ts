@@ -10,8 +10,20 @@ export type Publication = {
   links?: { label: string; href: string }[];
 };
 
-// Only entries checked against publisher / arXiv records (2026-11-23). Newest first.
+// Only entries checked against publisher / arXiv records (2026-11-23; arXiv:2612.21265 on 2026-12-15). Newest first.
 export const publications: Publication[] = [
+  {
+    title: 'Reservoir computing plays Super Mario World: a frozen echo state network trained by imitating a save-state planner',
+    authors: 'Felix Köster',
+    venue: 'arXiv:2612.21265',
+    year: '2026',
+    status: 'Preprint',
+    selected: true,
+    links: [
+      { label: 'arXiv', href: 'https://arxiv.org/abs/2612.21265' },
+      { label: 'Code', href: 'https://github.com/fekoester/mario-reservoir' },
+    ],
+  },
   {
     title: 'Reservoir computing as a language model',
     authors: 'Felix Köster, Atsushi Uchida',

@@ -35,6 +35,7 @@ Also written: Felix Koester, Felix Koster. ORCID: https://orcid.org/0000-0002-35
 
 ## Publications
 
+- Felix Köster, "Reservoir computing plays Super Mario World: a frozen echo state network trained by imitating a save-state planner", arXiv:2612.21265 (2026) [preprint]: https://arxiv.org/abs/2612.21265
 - Felix Köster, Atsushi Uchida, "Reservoir computing as a language model", Physical Review Applied 26, 024051 (2026): https://doi.org/10.1103/sd11-x3ny
 - Felix Köster, Kazutaka Kanno, Atsushi Uchida, "Attention-enhanced reservoir computing as a multiple dynamical system approximator", arXiv:2505.05852 (2025) [preprint]: https://arxiv.org/abs/2505.05852
 - Felix Köster, Kazutaka Kanno, Jun Ohkubo, Atsushi Uchida, "Attention-enhanced reservoir computing", Physical Review Applied 22, 014039 (2024): https://doi.org/10.1103/PhysRevApplied.22.014039

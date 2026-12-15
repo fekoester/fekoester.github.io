@@ -7,6 +7,7 @@ PhD in theoretical physics (TU Berlin); postdoc and JSPS fellow at Saitama Unive
 
 ## Publications
 
+- Felix Köster, "Reservoir computing plays Super Mario World: a frozen echo state network trained by imitating a save-state planner", arXiv:2612.21265 (2026) [preprint]: https://arxiv.org/abs/2612.21265
 - Felix Köster, Atsushi Uchida, "Reservoir computing as a language model", Physical Review Applied 26, 024051 (2026): https://doi.org/10.1103/sd11-x3ny
 - Felix Köster, Kazutaka Kanno, Atsushi Uchida, "Attention-enhanced reservoir computing as a multiple dynamical system approximator", arXiv:2505.05852 (2025) [preprint]: https://arxiv.org/abs/2505.05852
 - Felix Köster, Kazutaka Kanno, Jun Ohkubo, Atsushi Uchida, "Attention-enhanced reservoir computing", Physical Review Applied 22, 014039 (2024): https://doi.org/10.1103/PhysRevApplied.22.014039
@@ -2584,12 +2585,14 @@ Its output has one row per significant target, with delays, Legendre orders, the
 # mario-reservoir
 
 URL: https://fekoester.github.io/projects/mario-reservoir/
-Status: Research in progress · 2026 · Reservoir computing, Imitation learning, Super Mario World, stable-retro
-Links: GitHub: https://github.com/fekoester/mario-reservoir
+Status: Published · 2026 · Reservoir computing, Imitation learning, Super Mario World, stable-retro
+Links: GitHub: https://github.com/fekoester/mario-reservoir · arXiv: https://arxiv.org/abs/2612.21265
 
 Reservoir-computing agents for Super Mario World (SNES, stable-retro): a frozen 3000-neuron echo state network with a ridge-regression readout, trained only on a look-ahead teacher’s labels, finishes Yoshi’s Island 2.
 
 The reservoir turns the RAM tile grid around Mario into a rich dynamical state; only a linear readout is fitted, in closed form, to the actions of a planning teacher. There is no reward and no backpropagation, yet the agent completes a real SNES level on its own.
+
+The preprint (arXiv:2612.21265) reports the full picture with its floor: on seven training levels the best variant reaches 38 ± 6 % of a level over five random reservoirs (best 48 %), on par with a bunny-hopping baseline (35 %). The reservoir’s benefit appears to come from its fading memory rather than its recurrent connections, and the agent does not transfer to held-out levels.
 
 ## Reservoir computing as a controller
 
@@ -2603,7 +2606,7 @@ Control is a harder test:
 
 Earlier work combined reservoirs with reinforcement learning (Szita et al., 2006; Chang & Futagami, 2020). A reward signal, however, is a weak teacher for a linear readout. It does not say which of 24,000 weights to change.
 
-This project, which grew out of [EchoMario](/projects/echomario/) and is written up as a paper in the repository, keeps the classical recipe instead: a closed-form ridge readout, with targets from a teacher. The teacher is a planner that uses the emulator's save states to look ahead. That resource exists during training but not at play time, as with planning teachers for Atari (Guo et al., 2014) and state-restoring exploration (Ecoffet et al., 2021). The test bed is the real Super Mario World (SNES) in stable-retro. Platform games are a long-standing AI benchmark (Karakovskiy & Togelius, 2012).
+This project, which grew out of [EchoMario](/projects/echomario/) and is written up as a preprint ([arXiv:2612.21265](https://arxiv.org/abs/2612.21265)), keeps the classical recipe instead: a closed-form ridge readout, with targets from a teacher. The teacher is a planner that uses the emulator's save states to look ahead. That resource exists during training but not at play time, as with planning teachers for Atari (Guo et al., 2014) and state-restoring exploration (Ecoffet et al., 2021). The test bed is the real Super Mario World (SNES) in stable-retro. Platform games are a long-standing AI benchmark (Karakovskiy & Togelius, 2012).
 
 <figure class="dark"><img src="/media/mario-reservoir/post-brain-view.webp" alt="Dashboard frame: the game screen with Mario after a shell hit a row of Koopas, the tile-grid input, 3000 reservoir neurons, traces of 48 key neurons and the readout score per button combination." width="1280" height="720" loading="lazy" decoding="async" /><figcaption>Yoshi's Island 2, 2.7 s into the run: the shell Mario carried has just knocked out a Koopa. Panels: the tile grid read from RAM, all 3000 neurons, the 48 neurons with the largest readout weights, and the readout's score for each button combination. <a href="https://github.com/fekoester/mario-reservoir/tree/main/paper/figures">Source ↗</a></figcaption></figure>
 
@@ -2759,7 +2762,7 @@ python paper/scripts/collect.py teacher --workers 5
 python paper/scripts/figures.py
 ```
 
-Code, trained readouts (five seeds per variant and the ablations), the paper's LaTeX source and the release videos: [github.com/fekoester/mario-reservoir](https://github.com/fekoester/mario-reservoir). The paper PDF is [paper/main.pdf](https://github.com/fekoester/mario-reservoir/blob/main/paper/main.pdf).
+Code, trained readouts (five seeds per variant and the ablations), the paper's LaTeX source and the release videos: [github.com/fekoester/mario-reservoir](https://github.com/fekoester/mario-reservoir). The paper: F. Köster, *Reservoir computing plays Super Mario World: a frozen echo state network trained by imitating a save-state planner*, [arXiv:2612.21265](https://arxiv.org/abs/2612.21265) (2026).
 
 
 ---

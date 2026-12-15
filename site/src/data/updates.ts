@@ -5,6 +5,11 @@ export type Update = { date: string; text: string; href?: string };
 export const updates: Update[] = [
   {
     date: '2026-12',
+    text: 'Preprint on arXiv: “Reservoir computing plays Super Mario World”, a frozen echo state network trained only by imitating a save-state planner, with baselines, five random reservoirs per variant and an honest look at what does not transfer.',
+    href: 'https://arxiv.org/abs/2612.21265',
+  },
+  {
+    date: '2026-12',
     text: 'The physics of LLM training, tested: a small GPT on a language with exactly known probabilities. The exposure law holds, no data reweighting wins, Muon travels the same learning path faster, and momentum is inertia. Code, logs and every figure are public.',
     href: '/projects/llm-training-dynamics/',
   },
