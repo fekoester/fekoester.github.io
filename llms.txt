@@ -8,7 +8,7 @@ Also written: Felix Koester, Felix Koster. ORCID: https://orcid.org/0000-0002-35
 
 ## Projects
 
-- [The Physics of LLM Training](https://fekoester.github.io/projects/llm-training-dynamics/): Transformer computation and training written as one action principle, then tested: what actually speeds up language-model training at fixed compute, and what provably cannot.
+- [The Physics of LLM Training](https://fekoester.github.io/projects/llm-training-dynamics/): Transformer computation and training written as one action principle, then tested: what actually speeds up language-model training at fixed compute, and what provably cannot. Code: https://github.com/fekoester/llm-training-physics
 - [Reservoir Computing as a Language Model](https://fekoester.github.io/projects/reservoir-language-model/): Can a fixed, untrained dynamical system do autoregressive language modelling? A reservoir with a trainable readout, and an attention-enhanced variant, compared against transformer baselines. Code: https://github.com/fekoester/Shakespeare_Res, https://github.com/fekoester/LAERC
 - [Attention-Enhanced Reservoir Computing](https://fekoester.github.io/projects/attention-enhanced-reservoir/): Replace the static linear readout of a reservoir computer with a small attention mechanism. Smaller reservoirs predict chaotic systems better, and one trained model can represent several attractors at once. Code: https://github.com/fekoester/AERes
 - [Master Memory Function](https://fekoester.github.io/projects/master-memory-function/): A single universal function that gives the linear memory capacity of a whole class of delay-based reservoir computers from their linearisation, with no simulation needed. Code: https://github.com/fekoester/MMF, https://github.com/fekoester/MC_calc

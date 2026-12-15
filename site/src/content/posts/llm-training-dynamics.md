@@ -9,6 +9,14 @@ What actually makes a language model learn faster at a fixed budget of compute a
 
 That system exists. The forward pass, backpropagation and the weight update all follow from one action, with network depth as one time and training as a second, much slower one. The picture makes concrete predictions: a per-pattern exposure law, a no-go theorem for data reweighting, a single universal learning path that most hyperparameters only move along, and momentum as inertia. This page tests each of them on a small GPT trained on a synthetic language whose next-token probabilities are known exactly, so that every loss below is the exact excess over the best possible model, per token type, with no estimate of an unknown entropy in the way. Some predictions hold cleanly, two fail, and one fails in an instructive way.
 
+**The short version.**
+
+- A token type's loss depends on how often that type has been seen, not on training time: 0.108 nats less per e-fold of exposures.
+- Therefore no reweighting of the data beats the natural distribution, and none did.
+- A loss weight is mostly not "more exposures": the network turns 90–95 % of it into a shifted output prior. Rare tokens gain about ten times less than the naive law predicts; starving frequent tokens costs in full.
+- Learning rate, β₂, width, depth and the optimizer change the speed along one learning path, not the path. Muon is about 1.5× faster in data late in training.
+- Momentum is inertia: 5–10 steps of it track gradient flow best.
+
 ## Background
 
 Backpropagation as a Lagrangian, adjoint system is old: LeCun (1988) derived it from exactly this constrained action, and the adjoint method behind Neural ODEs (Chen et al., 2018) is its continuous-depth form. Momentum as a damped particle goes back to Polyak's heavy ball (1964). None of that is claimed as new here; it sets up notation.
@@ -19,9 +27,13 @@ The data side is more recent. Language models are known to learn facts roughly i
 
 The language has $V = 1024$ token types with Zipf frequencies $p_v \propto v^{-1}$. Each next token is drawn from a mixture: with probability 0.2, if the current token occurred earlier in the sequence, the token that followed it last time (an induction rule that needs attention); otherwise, with probability 0.6, one of four fixed successors of the current token, else a fresh Zipf draw. The generator records $-\log p_{\text{true}}$ for every position. The entropy rate is 3.247 nats per token, and a model's excess loss $\ell = H(p_{\text{true}}, q) - H(p_{\text{true}})$ is exact.
 
+<figure><img src="/media/llm-training-dynamics/language.webp" alt="Top left: diagram of the generative rule; the current token leads to copy with probability 0.2 if it occurred before, to one of four fixed successors with probability 0.48, or to a fresh Zipf draw with probability 0.32. Top right: unigram frequency against rank on log-log axes, a straight Zipf line coloured by eight frequency buckets. Bottom: a sample sequence of 30 token ids coloured by the rule that produced each, with arcs from copied tokens to their sources." width="1582" height="933" loading="lazy" decoding="async" /><figcaption>The test language. Colours in the top right mark the eight frequency buckets used in every later figure. <a href="https://github.com/fekoester/llm-training-physics#the-setup">Source ↗</a></figcaption></figure>
+
 The model is a pre-LayerNorm GPT with width 128, two layers, four heads and context 64: 0.66 M parameters, with width 64 and 192 and four layers as variants. Every run trains for 8000 steps of $32 \times 64$ tokens (16.4 M tokens) with 100 warm-up steps and then a constant learning rate, and logs the exact per-type excess loss on 131 k held-out tokens together with the exact number of times each type has been seen. A full run takes 10–15 minutes on two CPU threads.
 
 ## One action for computing and learning
+
+<figure><img src="/media/llm-training-dynamics/two-times.webp" alt="Left: a chain of activations x0 to xL through residual blocks to the loss, and below it the costates lambda flowing backwards from the loss, with the action S and its two stationarity conditions. Right: contour lines of a curved valley with four trajectories to the minimum: gradient flow, a heavy ball without inertia that zig-zags, one with 5 steps of inertia that follows the flow, and one with 33 steps of inertia that overshoots and swings." width="1582" height="772" loading="lazy" decoding="async" /><figcaption>The two times. Left: forward pass and backpropagation as one stationary action in depth. Right: training as a damped particle; the toy valley is only an illustration of the comparison made on the real network further down. <a href="https://github.com/fekoester/llm-training-physics#1-one-action-for-computing-and-learning">Source ↗</a></figcaption></figure>
 
 Write the residual stream as $x_{l+1} = x_l + f_l(x_l, \theta_l)$ and enforce it with a multiplier $\lambda$:
 
